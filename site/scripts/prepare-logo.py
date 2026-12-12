@@ -25,6 +25,112 @@ STROKE = np.array([244.0, 224.0, 176.0], dtype=np.float32)
 PAGE = (12, 11, 9, 255)
 
 
+def trim_wordmark_edge(img: np.ndarray) -> np.ndarray:
+    """Drop the frame's right bar after the final E, and the broken underline stub.
+
+    The rounded rectangle that used to close the wordmark survives the background
+    cut as a vertical bracket beside the E, plus a detached chip of the underline.
+    The letters and the continuous underline stay.
+    """
+    out = img.copy()
+    alpha = out[:, :, 3]
+    h, w = alpha.shape
+    op = alpha > 28
+    row_n = op.sum(axis=1)
+    empty = row_n < max(8, int(w * 0.008))
+
+    spans: list[tuple[int, int]] = []
+    y = int(h * 0.62)
+    while y < h:
+        if not empty[y]:
+            y += 1
+            continue
+        start = y
+        while y < h and empty[y]:
+            y += 1
+        if y - start >= 3:
+            spans.append((start, y))
+    if not spans:
+        return out
+
+    word_top = spans[0][1]
+    letter_bot = spans[1][0] if len(spans) > 1 else h
+    under_top = spans[1][1] if len(spans) > 1 else h
+    if letter_bot <= word_top:
+        return out
+
+    band = op[word_top:letter_bot]
+    occ = band.sum(axis=0)
+    band_h = letter_bot - word_top
+    solid = np.where(occ > band_h * 0.55)[0]
+    if solid.size == 0:
+        return out
+
+    runs: list[tuple[int, int]] = []
+    s = p = int(solid[0])
+    for x in solid[1:]:
+        x = int(x)
+        if x == p + 1:
+            p = x
+        else:
+            runs.append((s, p))
+            s = p = x
+    runs.append((s, p))
+    if len(runs) < 2:
+        return out
+
+    prev_r = runs[-2][1]
+    bar_l, bar_r = runs[-1]
+    if bar_l - prev_r < 2 or (bar_r - bar_l) > int(w * 0.08):
+        return out
+
+    # The bracket is every right-hand run that starts past the E.
+    for y in range(word_top, letter_bot):
+        xs = np.where(out[y, :, 3] > 28)[0]
+        if xs.size == 0:
+            continue
+        segs: list[tuple[int, int]] = []
+        s = p = int(xs[0])
+        for x in xs[1:]:
+            x = int(x)
+            if x <= p + 1:
+                p = x
+            else:
+                segs.append((s, p))
+                s = p = x
+        segs.append((s, p))
+        for seg_l, seg_r in segs:
+            if seg_l > prev_r + 2:
+                out[y, seg_l : seg_r + 1, 3] = 0
+    # A few antialiased pixels of the bar sit just left of that run and touch the E.
+    fringe = max(0, bar_l - 3)
+    out[word_top:letter_bot, fringe:, 3] = 0
+
+    # Detached chips of the underline, to the right of the continuous stroke.
+    if under_top < h:
+        for y in range(under_top, h):
+            xs = np.where(out[y, :, 3] > 28)[0]
+            if xs.size == 0:
+                continue
+            segs = []
+            s = p = int(xs[0])
+            for x in xs[1:]:
+                x = int(x)
+                if x <= p + 1:
+                    p = x
+                else:
+                    segs.append((s, p))
+                    s = p = x
+            segs.append((s, p))
+            if len(segs) < 2:
+                continue
+            main = max(segs, key=lambda seg: seg[1] - seg[0])
+            for seg_l, seg_r in segs:
+                if seg_l > main[1] + 2:
+                    out[y, seg_l : seg_r + 1, 3] = 0
+    return out
+
+
 def main() -> None:
     im = Image.open(SRC).convert("RGBA")
     rgb = np.array(im).astype(np.float32)[:, :, :3]
@@ -93,6 +199,8 @@ def main() -> None:
             continue
         if xs.min() > ww * 0.82:
             cropped[y, :, 3] = 0
+
+    cropped = trim_wordmark_edge(cropped)
 
     mark = Image.fromarray(cropped, "RGBA")
     mark.thumbnail((960, 960), Image.Resampling.LANCZOS)
