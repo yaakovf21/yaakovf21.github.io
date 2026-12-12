@@ -22,7 +22,21 @@ OUT_DIR = Path(__file__).resolve().parents[1] / "public"
 BG = np.array([244.0, 240.0, 227.0], dtype=np.float32)
 GOLD = np.array([236.0, 196.0, 106.0], dtype=np.float32)
 STROKE = np.array([244.0, 224.0, 176.0], dtype=np.float32)
-PAGE = (12, 11, 9, 255)
+PAGE = (236, 236, 238, 255)
+
+
+def monochrome(img: np.ndarray) -> np.ndarray:
+    """Silver-gray mark for the light Liquid Glass page. Letters stay dark so they read."""
+    out = img.copy()
+    rgb = out[:, :, :3].astype(np.float32)
+    luma = 0.2126 * rgb[:, :, 0] + 0.7152 * rgb[:, :, 1] + 0.0722 * rgb[:, :, 2]
+    gray = np.stack([luma, luma, luma], axis=-1)
+    h = out.shape[0]
+    y0 = int(h * 0.74)
+    letters = (out[y0:, :, 3] > 36) & (luma[y0:] > 70)
+    gray[y0:][letters] = 28
+    out[:, :, :3] = np.clip(gray, 0, 255).astype(np.uint8)
+    return out
 
 
 def trim_wordmark_edge(img: np.ndarray) -> np.ndarray:
@@ -200,7 +214,7 @@ def main() -> None:
         if xs.min() > ww * 0.82:
             cropped[y, :, 3] = 0
 
-    cropped = trim_wordmark_edge(cropped)
+    cropped = monochrome(trim_wordmark_edge(cropped))
 
     mark = Image.fromarray(cropped, "RGBA")
     mark.thumbnail((960, 960), Image.Resampling.LANCZOS)
@@ -259,7 +273,7 @@ def main() -> None:
     og = Image.new("RGBA", (1200, 630), PAGE)
     glow_layer = Image.new("RGBA", og.size, (0, 0, 0, 0))
     dr = ImageDraw.Draw(glow_layer)
-    dr.ellipse((180, -80, 1020, 760), fill=(196, 148, 64, 70))
+    dr.ellipse((180, -80, 1020, 760), fill=(180, 184, 190, 80))
     og.alpha_composite(glow_layer.filter(ImageFilter.GaussianBlur(40)))
     logo = mark.convert("RGBA")
     logo.thumbnail((560, 560), Image.Resampling.LANCZOS)
