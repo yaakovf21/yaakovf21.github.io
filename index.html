@@ -1,370 +1,103 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Auto Hustle | eBay Dropshipping</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auto Hustle | Done-for-you eBay dropshipping</title>
+    <meta
+      name="description"
+      content="Auto Hustle runs an eBay store on your own eBay and Amazon accounts. We list, fulfill after the sale, and handle customers. $0 upfront. Profit is split 60/40. You pay by Zelle."
+    />
+    <meta name="theme-color" content="#0c0b09" />
+    <link rel="icon" href="./favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="canonical" href="https://autohustle.net/" />
+    <meta property="og:site_name" content="Auto Hustle" />
+    <meta property="og:title" content="Auto Hustle — your eBay store, run for you" />
+    <meta
+      property="og:description"
+      content="Done-for-you eBay dropshipping on your accounts. $0 upfront. We invoice 60% of net profit at month end. You keep 40% and your card points."
+    />
+    <meta property="og:url" content="https://autohustle.net/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://autohustle.net/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap"
+    />
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        gold: {
-                            500: '#F59E0B',
-                            600: '#D97706',
-                        },
-                        dark: {
-                            900: '#050505',
-                            800: '#111111',
-                            700: '#1a1a1a'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    }
-                }
-            }
-        }
+      try {
+        if (sessionStorage.getItem('ah-entered')) document.documentElement.dataset.entered = ''
+      } catch (e) {}
     </script>
-    <style>
-        /* Raw, simplistic scrollbar */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #050505; }
-        ::-webkit-scrollbar-thumb { background: #333; }
-        ::-webkit-scrollbar-thumb:hover { background: #F59E0B; }
-        
-        /* Simple FAQ transitions */
-        .faq-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: all 0.2s ease-out;
-        }
-        .faq-item.active .faq-content {
-            max-height: 500px;
-            padding-bottom: 20px;
-        }
-        .faq-item.active .faq-icon {
-            transform: rotate(180deg);
-        }
-    </style>
-
-	<script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "vgfqkjfw84");
-	</script>
-</head>
-<body class="bg-dark-900 text-gray-200 font-sans antialiased overflow-x-hidden">
-
-    <nav class="w-full border-b border-white/10 bg-dark-900">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6">
-            <div class="flex items-center justify-between h-20">
-                <div class="flex items-center gap-3">
-                    <img src="logo.png" alt="Auto Hustle" class="h-12 w-12 rounded-full object-cover border border-gold-500">
-                    <span class="font-bold text-lg tracking-wide text-white">AUTO HUSTLE</span>
-                </div>
-                <div class="hidden md:flex space-x-8">
-                    <a href="#how-it-works" class="text-sm font-semibold hover:text-gold-500">Process</a>
-                    <a href="#earnings" class="text-sm font-semibold hover:text-gold-500">Profit Split</a>
-                    <a href="#faq" class="text-sm font-semibold hover:text-gold-500">FAQ</a>
-                </div>
-                <a href="#contact" class="bg-gold-500 hover:bg-gold-600 text-black font-bold px-6 py-2 rounded text-sm transition-colors">
-                    Start Earning
-                </a>
-            </div>
-        </div>
-    </nav>
-
-    <a href="#contact" class="fixed bottom-6 right-6 z-50 bg-[#25D366] hover:bg-[#1ebc57] text-white p-4 rounded-full shadow-lg transition-transform hover:scale-105 flex items-center justify-center">
-        <i data-lucide="message-circle" class="w-8 h-8"></i>
-    </a>
-
-    <div class="pt-24 pb-20 border-b border-white/5">
-        <div class="max-w-4xl mx-auto px-4 text-center">
-            <h1 class="text-4xl md:text-6xl font-black text-white mb-6 leading-tight">
-                WE MANAGE YOUR EBAY.<br>
-                <span class="text-gold-500">YOU KEEP THE PROFIT.</span>
-            </h1>
-            
-            <p class="mt-4 max-w-xl mx-auto text-lg text-gray-400">
-                Use your eBay account to earn passive income with zero work on your part and no risk. We do all the work and split the profit 60/40.
-            </p>
-            
-            <div class="mt-10 flex flex-col sm:flex-row justify-center gap-4">
-                <a href="#contact" class="px-8 py-4 bg-gold-500 hover:bg-gold-600 text-black font-bold text-lg rounded transition-colors">
-                    Get Started
-                </a>
-                <a href="#how-it-works" class="px-8 py-4 bg-dark-800 border border-white/10 hover:border-gold-500 text-white font-bold text-lg rounded transition-colors">
-                    How It Works
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <div class="bg-dark-800 border-b border-white/5">
-        <div class="max-w-6xl mx-auto px-4 py-12">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-                <div class="p-4">
-                    <div class="text-4xl font-black text-white mb-1">$0</div>
-                    <div class="text-gray-500 text-xs font-bold uppercase">Upfront Fees</div>
-                </div>
-                <div class="p-4">
-                    <div class="text-4xl font-black text-white mb-1">60/40</div>
-                    <div class="text-gray-500 text-xs font-bold uppercase">Profit Split (Us/You)</div>
-                </div>
-                <div class="p-4">
-                    <div class="text-4xl font-black text-white mb-1">100%</div>
-                    <div class="text-gray-500 text-xs font-bold uppercase">Hands Free</div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="how-it-works" class="py-24 bg-dark-900 border-b border-white/5">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl font-bold text-white mb-4">How It Works</h2>
-                <p class="text-gray-400">Simple 3-step process to monetize your commerce accounts.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-                <div class="bg-dark-800 p-8 rounded border border-white/5">
-                    <div class="w-12 h-12 bg-dark-700 rounded flex items-center justify-center mb-6 text-gold-500 font-bold text-xl">1</div>
-                    <h3 class="text-xl font-bold text-white mb-3">Onboarding</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
-                        You give us access to your eBay and Amazon accounts. We make sure everything is set up and ready for sales.
-                    </p>
-                    <div class="text-xs text-gold-500 font-mono bg-black/30 p-2 rounded border border-gold-500/20">
-                        Aged accounts are preferred. They have established trust and are more reliable.
-                    </div>
-                </div>
-
-                <div class="bg-dark-800 p-8 rounded border border-white/5">
-                    <div class="w-12 h-12 bg-dark-700 rounded flex items-center justify-center mb-6 text-gold-500 font-bold text-xl">2</div>
-                    <h3 class="text-xl font-bold text-white mb-3">We Sell</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">
-                        We list items from Amazon. When they sell on eBay, we handle the shipping and customer service. You do nothing.
-                    </p>
-                </div>
-
-                <div class="bg-dark-800 p-8 rounded border border-white/5">
-                    <div class="w-12 h-12 bg-dark-700 rounded flex items-center justify-center mb-6 text-gold-500 font-bold text-xl">3</div>
-                    <h3 class="text-xl font-bold text-white mb-3">Profit Split</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">
-                        At the end of the month, we calculate the net profit. We send you an invoice for our 60% share. You keep the rest.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="earnings" class="py-24 bg-dark-800 border-b border-white/5">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6">
-            <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
-                
-                <div class="mb-12 lg:mb-0">
-                    <h2 class="text-3xl font-bold text-white mb-6">Real Numbers.</h2>
-                    <p class="text-gray-400 mb-8">
-                        This is arbitrage. We buy low on Amazon and sell high on eBay.
-                    </p>
-                    
-                    <ul class="space-y-4">
-                        <li class="flex items-center text-gray-300">
-                            <i data-lucide="check" class="w-5 h-5 text-gold-500 mr-3"></i>
-                            <span>Zero Risk: We only buy after it sells.</span>
-                        </li>
-                        <li class="flex items-center text-gray-300">
-                            <i data-lucide="check" class="w-5 h-5 text-gold-500 mr-3"></i>
-                            <span>Credit Card Stacking (Keep the points).</span>
-                        </li>
-                        <li class="flex items-center text-gray-300">
-                            <i data-lucide="check" class="w-5 h-5 text-gold-500 mr-3"></i>
-                            <span>Auto-scaled passive income</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="bg-dark-900 rounded border border-white/10 p-6 font-mono text-sm">
-                    <div class="flex justify-between items-center mb-6 border-b border-white/10 pb-4">
-                        <span class="text-white font-bold">TYPICAL MONTHLY STATEMENT</span>
-                        <span class="text-green-500">ACTIVE</span>
-                    </div>
-                    
-                    <div class="space-y-3">
-                        <div class="flex justify-between">
-                            <span class="text-gray-500">Total Sales</span>
-                            <span class="text-white">$5,000.00</span>
-                        </div>
-                        <div class="flex justify-between">
-                            <span class="text-gray-500">COGS (Inventory Cost)</span>
-                            <span class="text-red-400">-$4,200.00</span>
-                        </div>
-                        <div class="w-full bg-dark-700 h-px my-2"></div>
-                        <div class="flex justify-between text-gold-500 font-bold">
-                            <span>NET PROFIT</span>
-                            <span>$800.00</span>
-                        </div>
-                    </div>
-
-                    <div class="mt-6 bg-dark-800 p-4 rounded border border-white/5">
-                        <div class="flex justify-between mb-2">
-                            <span class="text-gray-400">Your Split (40%)</span>
-                            <span class="text-white">$320.00</span>
-                        </div>
-                        <div class="flex justify-between">
-                            <span class="text-gray-400">Card Cashback/Points (Est)</span>
-                            <span class="text-white">+$100.00</span>
-                        </div>
-                        <div class="mt-2 pt-2 border-t border-white/10 flex justify-between font-bold text-green-400">
-                            <span>TOTAL TO YOU</span>
-                            <span>$420.00 / mo</span>
-                        </div>
-                    </div>
-                    <p class="text-center text-xs text-gray-600 mt-4">Estimates based on active performance. Results may vary.</p>
-                </div>
-
-            </div>
-        </div>
-    </div>
-
-    <div id="faq" class="py-20 bg-dark-900">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6">
-            <h2 class="text-3xl font-bold text-white mb-8 text-center">FAQ</h2>
-            
-            <div class="space-y-3">
-				<div class="faq-item bg-dark-800 border border-white/5 rounded">
-                    <button class="w-full flex items-center justify-between p-5 text-left focus:outline-none" onclick="toggleFAQ(this)">
-                        <span class="font-bold text-white">Why do you need my account?</span>
-                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-gray-500"></i>
-                    </button>
-                    <div class="faq-content px-5 text-gray-400 text-sm">
-                        <p>There are listing & selling limits on each account. Additionally, the eBay algorithm won't necessarily promote so many products from one account. We do this on our own accounts too.</p>
-                    </div>
-                </div>
-				
-				<div class="faq-item bg-dark-800 border border-white/5 rounded">
-                    <button class="w-full flex items-center justify-between p-5 text-left focus:outline-none" onclick="toggleFAQ(this)">
-                        <span class="font-bold text-white">Why do you use my credit card?</span>
-                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-gray-500"></i>
-                    </button>
-                    <div class="faq-content px-5 text-gray-400 text-sm">
-                        <p>Because all the money from eBay goes straight into your bank account, we use your card to fulfil the source orders. Also, you get to keep the cashback/points.</p>
-                    </div>
-                </div>
-				
-                <div class="faq-item bg-dark-800 border border-white/5 rounded">
-                    <button class="w-full flex items-center justify-between p-5 text-left focus:outline-none" onclick="toggleFAQ(this)">
-                        <span class="font-bold text-white">Do I pay for products upfront?</span>
-                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-gray-500"></i>
-                    </button>
-                    <div class="faq-content px-5 text-gray-400 text-sm">
-                        <p>No. We only buy the item using your card *after* the customer has paid you on eBay. You are never laying out money for unsold stock.</p>
-                    </div>
-                </div>
-
-                <div class="faq-item bg-dark-800 border border-white/5 rounded">
-                    <button class="w-full flex items-center justify-between p-5 text-left focus:outline-none" onclick="toggleFAQ(this)">
-                        <span class="font-bold text-white">What accounts do I need?</span>
-                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-gray-500"></i>
-                    </button>
-                    <div class="faq-content px-5 text-gray-400 text-sm">
-                        <p>You need an active eBay account and a source account (specifically, Amazon). If you don't have these, we can guide you through the setup process during onboarding.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="contact" class="py-20 bg-dark-800 border-t border-white/5">
-        <div class="max-w-2xl mx-auto px-4 sm:px-6">
-            <div class="text-center mb-10">
-                <h2 class="text-3xl font-bold text-white mb-2">Start Hustling</h2>
-                <p class="text-gray-400">Fill out the form or WhatsApp us. We reply fast.</p>
-            </div>
-
-            <div class="bg-dark-900 border border-white/10 rounded p-8">
-                
-                <button onclick="openWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#1ebc57] text-white font-bold py-3 rounded mb-8 flex items-center justify-center gap-2 transition-colors">
-                    <i data-lucide="message-circle" class="w-5 h-5"></i>
-                    Message on WhatsApp
-                </button>
-
-                <div class="relative flex py-5 items-center">
-                    <div class="flex-grow border-t border-white/10"></div>
-                    <span class="flex-shrink-0 mx-4 text-gray-600 text-xs uppercase">Or, have us reach out</span>
-                    <div class="flex-grow border-t border-white/10"></div>
-                </div>
-                
-                <form action="https://formspree.io/f/mojneebb" method="POST" id="contactForm" class="space-y-4">
-                    <div>
-                        <label class="block text-xs text-gray-500 uppercase mb-1">Name</label>
-                        <input type="text" name="name" class="w-full bg-dark-800 border border-dark-700 rounded p-3 text-white focus:border-gold-500 focus:outline-none" required>
-                    </div>
-                    <div>
-                        <label class="block text-xs text-gray-500 uppercase mb-1">WhatsApp / Phone</label>
-                        <input type="tel" name="phone" class="w-full bg-dark-800 border border-dark-700 rounded p-3 text-white focus:border-gold-500 focus:outline-none" required>
-                    </div>
-                    <div>
-                        <label class="block text-xs text-gray-500 uppercase mb-1">Message</label>
-                        <textarea name="message" class="w-full bg-dark-800 border border-dark-700 rounded p-3 text-white focus:border-gold-500 focus:outline-none" required></textarea>
-                    </div>
-                    <button type="submit" class="w-full bg-gold-500 hover:bg-gold-600 text-black font-bold py-3 rounded transition-colors mt-2">
-                        Send
-                    </button>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <footer class="bg-dark-900 py-8 border-t border-white/5 text-center">
-        <p class="text-gray-600 text-xs">
-            &copy; 2026 Auto Hustle <br>
-            Not affiliated with eBay Inc. or Amazon.com Inc. <br>
-			Developed by: SevDev
+    <script type="text/javascript">
+      ;(function (c, l, a, r, i, t, y) {
+        c[a] =
+          c[a] ||
+          function () {
+            ;(c[a].q = c[a].q || []).push(arguments)
+          }
+        t = l.createElement(r)
+        t.async = 1
+        t.src = 'https://www.clarity.ms/tag/' + i
+        y = l.getElementsByTagName(r)[0]
+        y.parentNode.insertBefore(t, y)
+      })(window, document, 'clarity', 'script', 'vgfqkjfw84')
+    </script>
+    <script type="module" crossorigin src="./assets/index-D5AYXSSo.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B6sinnPg.css">
+  </head>
+  <body>
+    <div id="root"><link rel="preload" as="image" href="./logo-nav.png"/><link rel="preload" as="image" href="./logo-mark.png"/><style data-precedence="default" data-href="liquid-glass">
+[data-glass-tempo=quick]{--glass-swap-time:.25s;--glass-swap-ease:cubic-bezier(0.23,1,0.32,1);--glass-letter-time:.25s;--glass-letter-ease:cubic-bezier(0.23,1,0.32,1)}
+[data-glass-tempo=default]{--glass-swap-time:.38s;--glass-swap-ease:cubic-bezier(.2,.8,.2,1);--glass-letter-time:.4s;--glass-letter-ease:ease-out}
+/* Layered, so a utility class on the host (absolute, fixed) still wins over relative. */
+@layer components{:where([data-glass-host]){position:relative;isolation:isolate}}
+/* Unlayered on purpose: once the glass draws, it must beat the host's own fill utilities. */
+/* No grey flash on a tap: the glass answers the press itself. */
+[data-glass-host],[data-glass-anchor]{-webkit-tap-highlight-color:transparent}
+[data-glass-host][data-glass-ready]{background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@keyframes glass-marquee{to{transform:translateX(-50%)}}
+[data-glass-marquee]{animation:glass-marquee var(--glass-marquee-duration,5s) linear infinite}
+/* Swapped labels and icons rise from a soft blur; a check draws itself in. */
+@keyframes glass-in{from{opacity:0;filter:blur(3px);transform:translateY(4px)}}
+[data-glass-in]{animation:glass-in var(--glass-swap-time,.38s) var(--glass-swap-ease,cubic-bezier(.2,.8,.2,1)) both}
+/* What a button says changes letter by letter, each letter out of a blur and the dark (GlassSwap). */
+@keyframes glass-letter{from{opacity:0;filter:blur(10px) brightness(0)}}
+[data-glass-letter]{animation:glass-letter var(--glass-letter-time,.4s) var(--glass-letter-ease,ease-out) both;animation-delay:calc(var(--glass-c,0) * .01s)}
+@keyframes glass-draw{from{stroke-dashoffset:25}}
+[data-glass-draw]{stroke-dasharray:25;animation:glass-draw .42s cubic-bezier(.65,0,.35,1) .12s both}
+@keyframes glass-spin{to{transform:rotate(1turn)}}
+[data-glass-spin]{animation:glass-spin .8s linear infinite}
+[data-glass-ready] [data-glass-fallback]{visibility:hidden}
+/* A hidden fallback stops moving too. Its marquee ran on unseen, on the main thread, and made the browser work out the page's layers again on every frame of anything else on the page. */
+[data-glass-ready] [data-glass-fallback] [data-glass-marquee]{animation:none}
+/* Reduced motion keeps what is not movement: a swap fades, a spinner breathes instead of turning. */
+@keyframes glass-fade{from{opacity:0}}
+@keyframes glass-breathe{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){[data-glass-marquee],[data-glass-draw]{animation:none}[data-glass-in],[data-glass-letter]{animation:glass-fade .15s ease-out both}[data-glass-spin]{animation:glass-breathe 1.6s ease-in-out infinite}}
+</style><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="header-inner"><a class="brand" href="#top"><img src="./logo-nav.png" alt="" width="44" height="44"/><span class="brand-name">Auto Hustle</span></a><nav class="nav-desktop" aria-label="Page"><a href="#who">Who it’s for</a><a href="#how">How it works</a><a href="#money">Money</a><a href="#aged">Accounts</a><a href="#faq">FAQ</a></nav><a class="header-cta" href="#contact">Start</a></div><nav class="nav-scroll" aria-label="Page"><a href="#who">Who it’s for</a><a href="#how">How it works</a><a href="#money">Money</a><a href="#aged">Accounts</a><a href="#faq">FAQ</a></nav></header><main id="main"><section class="hero" id="top"><span class="hero-light a" aria-hidden="true"></span><span class="hero-light b" aria-hidden="true"></span><span class="hero-light c" aria-hidden="true"></span><div class="column"><div class="column-pad hero-grid"><div><p class="eyebrow enter" style="--d:0.05s">Done-for-you eBay dropshipping</p><h1 class="display hero-title enter" style="--d:0.12s">Your eBay store, run for you.</h1><p class="lead enter" style="--d:0.2s">We list Amazon products on your eBay account. When a customer pays, we buy the item on Amazon with your card and handle shipping and customer service. You don’t list, pack, or answer buyers.</p><p class="lead enter" style="--d:0.26s">$0 upfront. At month end we invoice 60% of net profit. You pay by Zelle and keep 40%, plus your card points.</p><div class="enter" style="--d:0.34s"><div class="cluster"><div class="cluster-row"><button data-glass-host="" class="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full font-semibold whitespace-nowrap select-none outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 aria-disabled:opacity-40 [&amp;_svg]:shrink-0 h-12 gap-2 px-6 text-[15px] [&amp;_svg]:size-[18px]  bg-[#e4c06a] text-[#1c1408] " data-slot="button" type="button"><canvas aria-hidden="true" style="position:absolute;z-index:-1;max-width:none;pointer-events:none;width:0;height:0"></canvas>Message on WhatsApp</button><a href="#how" data-glass-host="" class="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full font-semibold whitespace-nowrap select-none outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 aria-disabled:opacity-40 [&amp;_svg]:shrink-0 h-12 gap-2 px-6 text-[15px] [&amp;_svg]:size-[18px]   bg-[#241c12] text-[#f3ead8]"><canvas aria-hidden="true" style="position:absolute;z-index:-1;max-width:none;pointer-events:none;width:0;height:0"></canvas>How it works</a></div></div></div><p class="note enter" style="--d:0.42s">Read this page before you message us. The basics — money, accounts, codes, taxes — are all here.</p></div><div class="logo-wrap enter" style="--d:0.18s"><span class="logo-glow" aria-hidden="true"></span><img src="./logo-mark.png" alt="Auto Hustle. A crowned man in sunglasses on a throne of Amazon boxes, with eBay and Amazon crowns and the words Auto Hustle."/></div><div class="facts" style="grid-column:1 / -1"><div><strong>$0</strong><span>Upfront</span></div><div><strong>60/40</strong><span>Us / you</span></div><div><strong>Zelle</strong><span>Once a month</span></div></div></div></div></section><section class="frame "><div class="column"><span class="rivet" style="left:-0.5px;top:-0.5px;translate:-50% -50%"></span><span class="rivet" style="right:-0.5px;top:-0.5px;translate:50% -50%"></span><div class="column-pad"><p class="eyebrow">Straight answers</p><h2 class="display section-title">The questions people ask first.</h2><div class="brief-list"><a class="brief" href="#faq-legit"><strong>Seems sketchy?</strong><p>Nothing upfront. You pay from real profit, and every order is on a spreadsheet you can check against your bank and card.</p></a><a class="brief" href="#faq-legal"><strong>Is it legal? Taxes?</strong><p>It’s retail arbitrage on your own seller account. The sales are in your name. Tax questions go to your accountant — we don’t advise on that.</p></a><a class="brief" href="#faq-capital"><strong>No card, no capital?</strong><p>Nothing is bought until a customer has paid. You still need a card with a decent limit, because payouts land later.</p></a><a class="brief" href="#faq-amazon"><strong>Risk to my Amazon account?</strong><p>Amazon is the buyer account. We purchase items for customers. We are not selling on it.</p></a><a class="brief" href="#faq-new"><strong>My accounts are new.</strong><p>New is fine, and slower. Older accounts are much better and start selling faster.</p></a></div></div></div></section><section id="who" class="frame "><div class="column"><span class="rivet" style="left:-0.5px;top:-0.5px;translate:-50% -50%"></span><span class="rivet" style="right:-0.5px;top:-0.5px;translate:50% -50%"></span><div class="column-pad"><p class="eyebrow">Who this is for</p><h2 class="display section-title">An account that’s sitting there.</h2><p class="prose">Auto Hustle is for people who have an eBay account they aren’t really using, and for people who are willing to open one. Aged accounts are the best fit. If you don’t have eBay or Amazon yet, we can still talk — setup is part of onboarding, and a new account simply takes longer.</p><div class="card-grid"><article class="panel"><h3>An eBay account that’s idle</h3><p>You already have a seller account and it isn’t really being used. That’s the usual starting point.</p></article><article class="panel"><h3>Older accounts, especially</h3><p>An aged eBay account is the ideal fit. eBay already trusts it, so it can start selling sooner than a new one.</p></article><article class="panel"><h3>Willing to open accounts</h3><p>No eBay account, no Amazon account, or both missing: we can walk you through setup. Say so when you message us.</p></article><article class="panel"><h3>You want the work done</h3><p>Listing, pricing, ordering, tracking, and customer messages stay with us. Your part is the accounts, the card, and the occasional code.</p></article></div></div></div></section><section id="need" class="frame "><div class="column"><span class="rivet" style="left:-0.5px;top:-0.5px;translate:-50% -50%"></span><span class="rivet" style="right:-0.5px;top:-0.5px;translate:50% -50%"></span><div class="column-pad"><p class="eyebrow">What you need</p><h2 class="display section-title">Four things. That’s the list.</h2><p class="prose">No inventory budget, no software to learn, no shift to cover. You do need accounts that can sell and buy, a card that can carry orders until eBay pays out, and a habit of answering when a code shows up.</p><div class="need-list"><article class="need"><div class="need-n">01</div><div><h3>An active eBay account</h3><p>This is the store. Older is much better. A new account can be used, and it takes longer to ramp up.</p></div></article><article class="need"><div class="need-n">02</div><div><h3>An Amazon account</h3><p>This is where we buy, as a customer, after something sells. If you don’t have one, we can guide the setup. If you only have eBay, or eBay and AliExpress, message us and we’ll go over options — we won’t promise a fit before that.</p></div></article><article class="need"><div class="need-n">03</div><div><h3>A card with a decent limit</h3><p>Nothing is purchased until the eBay customer has paid. The card pays Amazon for that order. eBay payouts go to your bank, which is often later, so the card needs room for orders that are still in flight. Points and cashback stay yours.</p></div></article><article class="need"><div class="need-n">04</div><div><h3>A reply when a code arrives</h3><p>eBay and Amazon sometimes text or email a verification code to the account owner when we log in. A quick reply keeps the store moving. It isn’t constant. It does matter.</p></div></article></div></div></div></section><section id="how" class="frame "><div class="column"><span class="rivet" style="left:-0.5px;top:-0.5px;translate:-50% -50%"></span><span class="rivet" style="right:-0.5px;top:-0.5px;translate:50% -50%"></span><div class="column-pad"><p class="eyebrow">How it works</p><h2 class="display section-title">Three steps. You do the first one.</h2><div class="steps"><article class="step"><div class="step-n">1</div><h3>Your accounts</h3><p>You give us access to your eBay store and your Amazon account. If either one doesn’t exist yet, we guide the setup. During onboarding — and sometimes later — we may ask for a verification code the platform sent you.</p></article><article class="step"><div class="step-n">2</div><h3>We sell</h3><p>We list Amazon products on your eBay store. When an item sells and the customer has paid, we buy it on Amazon with your card, and we handle shipping updates and customer service. You don’t pack anything.</p></article><article class="step"><div class="step-n">3</div><h3>We split the profit</h3><p>At month end we total net profit, including the Amazon Prime cost, and send an invoice for our 60%. You pay by Zelle and keep 40%, plus whatever your card earned.</p></article></div></div></div></section><section id="onboarding" class="frame "><div class="column"><span class="rivet" style="left:-0.5px;top:-0.5px;translate:-50% -50%"></span><span class="rivet" style="right:-0.5px;top:-0.5px;translate:50% -50%"></span><div class="column-pad"><div class="split"><div><p class="eyebrow">Onboarding</p><h2 class="display section-title">What actually happens, in order.</h2><p class="prose">Aged accounts start selling sooner, because eBay already trusts them. A new account takes much longer to ramp up. Recent purchase history helps. It does not replace account age.</p><p class="prose">We won’t put a number of days on it, and we won’t promise a first sale by a certain date. The sequence is the same either way.</p></div><ol class="timeline"><li class="onboard"><div class="onboard-n">1</div><div><h3>You reach out</h3><p>WhatsApp is the usual way. The form works too. Tell us what accounts you have — eBay, Amazon, neither — and whether the eBay account is old or new.</p></div></li><li class="onboard"><div class="onboard-n">2</div><div><h3>We look at the accounts</h3><p>We check that the eBay account can actually sell, and that Amazon is ready to place orders. If something needs to be opened or finished, we walk through it with you.</p></div></li><li class="onboard"><div class="onboard-n">3</div><div><h3>Access, and codes when they show up</h3><p>We sign in to run the store. If eBay or Amazon sends a code to you, we ask for it. Quick replies matter most while we’re getting in.</p></div></li><li class="onboard"><div class="onboard-n">4</div><div><h3>Listing starts carefully</h3><p>We research products and list at a volume the account can carry. We don’t dump a huge catalog on a store on day one.</p></div></li><li class="onboard"><div class="onboard-n">5</div><div><h3>Orders after they sell</h3><p>When something sells, we buy it on Amazon with your card and follow tracking, buyer messages, cancellations, and returns.</p></div></li><li class="onboard"><div class="onboard-n">6</div><div><h3>Month end</h3><p>You get a spreadsheet of every order and an invoice for 60% of net profit. You pay that by Zelle.</p></div></li></ol></div></div></div></section><section class="frame "><div class="column"><span class="rivet" style="left:-0.5px;top:-0.5px;translate:-50% -50%"></span><span class="rivet" style="right:-0.5px;top:-0.5px;translate:50% -50%"></span><div class="column-pad"><div class="callout"><div><h2 class="display section-title">If the account is just sitting there, send it over.</h2><p class="prose">WhatsApp is the fastest way. Tell us whether the eBay account is old or new, and whether you already have Amazon.</p></div><div class="cluster"><div class="cluster-row"><button data-glass-host="" class="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full font-semibold whitespace-nowrap select-none outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 aria-disabled:opacity-40 [&amp;_svg]:shrink-0 h-12 gap-2 px-6 text-[15px] [&amp;_svg]:size-[18px]  bg-[#e4c06a] text-[#1c1408] " data-slot="button" type="button"><canvas aria-hidden="true" style="position:absolute;z-index:-1;max-width:none;pointer-events:none;width:0;height:0"></canvas>Message on WhatsApp</button><a href="#contact" data-glass-host="" class="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full font-semibold whitespace-nowrap select-none outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 aria-disabled:opacity-40 [&amp;_svg]:shrink-0 h-12 gap-2 px-6 text-[15px] [&amp;_svg]:size-[18px]   bg-[#241c12] text-[#f3ead8]"><canvas aria-hidden="true" style="position:absolute;z-index:-1;max-width:none;pointer-events:none;width:0;height:0"></canvas>Send a message</a></div></div></div></div></div></section><section id="handle" class="frame "><div class="column"><span class="rivet" style="left:-0.5px;top:-0.5px;translate:-50% -50%"></span><span class="rivet" style="right:-0.5px;top:-0.5px;translate:50% -50%"></span><div class="column-pad"><p class="eyebrow">What we handle</p><h2 class="display section-title">The store, after you hand it over.</h2><p class="prose">A dedicated team member manages each store: listings, orders, and customer service. We currently run 40+ active client stores. Some of those also run eBay-to-eBay, for example auto parts.</p><div class="handle-grid"><article class="panel handle"><h3>Product research and listing</h3><p>What goes on the store, and the listings themselves.</p></article><article class="panel handle"><h3>Pricing</h3><p>Set with fees and the Amazon price in mind. Prices still move. The spreadsheet shows what we actually paid.</p></article><article class="panel handle"><h3>Ordering after the sale</h3><p>We buy on Amazon only once the eBay customer has paid.</p></article><article class="panel handle"><h3>Tracking</h3><p>So the buyer, and eBay, can see the order moving.</p></article><article class="panel handle"><h3>Customer messages</h3><p>Buyer questions are answered by the team on the store, not by you.</p></article><article class="panel handle"><h3>Returns and cancellations</h3><p>Handled with the buyer. Money that comes back out of a sale is in the monthly numbers. It isn’t profit.</p></article><article class="panel handle"><h3>Account health</h3><p>We watch how the store is doing as we list and as orders come in. That is care, not a guarantee.</p></article></div></div></div></section><section id="transparency" class="frame "><div class="column"><span class="rivet" style="left:-0.5px;top:-0.5px;translate:-50% -50%"></span><span class="rivet" style="right:-0.5px;top:-0.5px;translate:50% -50%"></span><div class="column-pad"><p class="eyebrow">Full transparency</p><h2 class="display section-title">Every order, on one sheet.</h2><p class="prose">At the end of the month you get a spreadsheet of every order: sale price, cost, eBay fees, and profit, plus the totals. That is the basis of the invoice.</p><p class="prose">You can compare it with your bank and your card statement anytime. eBay payouts land in your bank. Amazon charges land on your card. If a line doesn’t match, you’ll see it, and you can ask us about that line.</p></div></div></section><section id="money" class="frame "><div class="column"><span class="rivet" style="left:-0.5px;top:-0.5px;translate:-50% -50%"></span><span class="rivet" style="right:-0.5px;top:-0.5px;translate:50% -50%"></span><div class="column-pad"><div class="split"><div><p class="eyebrow">How the money flows</p><h2 class="display section-title">Your bank. Your card. Then Zelle.</h2><ul class="money-list"><li><strong>eBay pays you.</strong>Payouts go to your bank account. We don’t sit between you and eBay.</li><li><strong>Your card pays Amazon.</strong>Only after the customer has paid. Several orders can be on the card before a payout arrives, which is why the limit matters. Points and cashback stay yours.</li><li><strong>Prime is part of the math.</strong>Amazon Prime membership cost is taken into account when we calculate net profit. It isn’t left as a surprise on your side.</li><li><strong>You Zelle 60%.</strong>Net profit is sales minus product cost, eBay fees, and Prime. We invoice our 60%. You keep 40%.</li></ul></div><div class="scene" aria-hidden="false"><div class="wallpaper" aria-hidden="true"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><div data-glass-host="" class="rounded-[28px] border border-transparent bg-white/(--glass-card-tint) text-neutral-900 backdrop-blur-(--glass-card-blur) backdrop-saturate-150 dark:border-white/45 dark:bg-[#282828]/(--glass-card-tint-dark) dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900 statement" style="--glass-card-tint:85%;--glass-card-tint-dark:62%;--glass-card-blur:3px" role="group" aria-label="Example monthly statement"><canvas aria-hidden="true" style="position:absolute;z-index:-1;max-width:none;pointer-events:none;width:0;height:0"></canvas><span aria-hidden="true" class="pointer-events-none absolute inset-0 rounded-[inherit]" style="z-index:-2;box-shadow:0 16.5px 36px rgba(0, 0, 0, 0.08), 0 26.4px 55.9px rgba(0, 0, 0, 0.08)"></span><p class="statement-kicker">Example</p><div class="statement-rows"><div><span>Total sales</span><span>$5,000.00</span></div><div class="dim"><span>Product cost, eBay fees, Prime</span><span>−$4,200.00</span></div><div class="gold"><span>Net profit</span><span>$800.00</span></div><div><span>Our 60% — you Zelle this</span><span>$480.00</span></div><div><span>Your 40%</span><span>$320.00</span></div><div><span>Card rewards (example)</span><span>+$100.00</span></div><div class="total"><span>Total to you</span><span>$420.00</span></div></div></div><p class="example-note">Example only. Results vary. Your orders will not match these figures.</p></div></div></div></div></section><section id="aged" class="frame "><div class="column"><span class="rivet" style="left:-0.5px;top:-0.5px;translate:-50% -50%"></span><span class="rivet" style="right:-0.5px;top:-0.5px;translate:50% -50%"></span><div class="column-pad"><p class="eyebrow">Why aged accounts matter</p><h2 class="display section-title">eBay already knows an old account.</h2><p class="prose">An older eBay account has history. eBay trusts it more than an account that was opened last week, so it tends to start selling faster. Limits on how much you can list and sell are usually further along, and the marketplace is more willing to show the products.</p><p class="prose">A new account can still be used. It has to earn that trust, and the ramp is much longer. Buying a few things on the account helps a little. It does not stand in for years of history.</p><p class="prose">The same limit problem is why we want your account in the first place, and why we also run this on our own accounts. One account only gets so much room. Spreading stores across accounts is how the work scales.</p></div></div></section><section id="safety" class="frame "><div class="column"><span class="rivet" style="left:-0.5px;top:-0.5px;translate:-50% -50%"></span><span class="rivet" style="right:-0.5px;top:-0.5px;translate:50% -50%"></span><div class="column-pad"><p class="eyebrow">Account safety</p><h2 class="display section-title">How the store is run, not a guarantee.</h2><p class="prose">We protect the eBay account by the way the work is done: careful volume, fast customer service, returns handled properly, and someone watching account health. Marketplaces still make their own decisions. We don’t promise an account won’t be limited or restricted.</p><p class="prose">On Amazon, the account is a buyer account. We purchase items for customers who already paid on eBay. We are not selling on your Amazon account.</p><div class="safety-grid"><article class="panel safety"><h3>Volume that fits the account</h3><p>Listings go up at a pace the account can carry. A brand-new account and a ten-year-old account are not treated the same.</p></article><article class="panel safety"><h3>One team member per store</h3><p>A dedicated person runs your store: listings, orders, and customers. We run 40+ active client stores this way, and we run stores on our own accounts too.</p></article><article class="panel safety"><h3>Customers get an answer</h3><p>Unanswered buyers are how a selling account gets into trouble. Messages, cancellations, and returns are handled, and handled properly.</p></article><article class="panel safety"><h3>We watch account health</h3><p>Limits, defects, and late orders are part of running the store. Watching them is the job. It is not a promise that eBay will never limit an account. That decision is eBay’s.</p></article></div></div></div></section><section id="models" class="frame "><div class="column"><span class="rivet" style="left:-0.5px;top:-0.5px;translate:-50% -50%"></span><span class="rivet" style="right:-0.5px;top:-0.5px;translate:50% -50%"></span><div class="column-pad"><p class="eyebrow">Other models</p><h2 class="display section-title">Mostly Amazon to eBay. Not only that.</h2><p class="prose">The usual store lists Amazon products on eBay. Some stores also run eBay-to-eBay, for example auto parts, where the source of the item is another eBay listing rather than Amazon.</p><p class="prose">If you only have eBay, or you have eBay and AliExpress and not Amazon, reach out and tell us. We’ll go over options with you. This page isn’t a promise that every combination is a fit.</p></div></div></section><section class="frame "><div class="column"><span class="rivet" style="left:-0.5px;top:-0.5px;translate:-50% -50%"></span><span class="rivet" style="right:-0.5px;top:-0.5px;translate:50% -50%"></span><div class="column-pad"><div class="callout"><div><h2 class="display section-title">Bring the account you actually have.</h2><p class="prose">Old, new, missing Amazon, eBay only — start with what’s true. We’ll tell you plainly whether we can run it.</p></div><div class="cluster"><div class="cluster-row"><button data-glass-host="" class="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full font-semibold whitespace-nowrap select-none outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 aria-disabled:opacity-40 [&amp;_svg]:shrink-0 h-12 gap-2 px-6 text-[15px] [&amp;_svg]:size-[18px]  bg-[#e4c06a] text-[#1c1408] " data-slot="button" type="button"><canvas aria-hidden="true" style="position:absolute;z-index:-1;max-width:none;pointer-events:none;width:0;height:0"></canvas>Message on WhatsApp</button><a href="#contact" data-glass-host="" class="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full font-semibold whitespace-nowrap select-none outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 aria-disabled:opacity-40 [&amp;_svg]:shrink-0 h-12 gap-2 px-6 text-[15px] [&amp;_svg]:size-[18px]   bg-[#241c12] text-[#f3ead8]"><canvas aria-hidden="true" style="position:absolute;z-index:-1;max-width:none;pointer-events:none;width:0;height:0"></canvas>Send a message</a></div></div></div></div></div></section><section id="faq" class="frame "><div class="column"><span class="rivet" style="left:-0.5px;top:-0.5px;translate:-50% -50%"></span><span class="rivet" style="right:-0.5px;top:-0.5px;translate:50% -50%"></span><div class="column-pad"><p class="eyebrow">FAQ</p><h2 class="display section-title">The long version.</h2><p class="prose">Written from the questions people actually send. No income promises, and no tax advice.</p><div class="faq-list"><details id="faq-legit" class="disclose"><summary><span>This seems sketchy. Is it legit?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-body"><div><p>Here is the model, with nothing left out. We run an eBay store on your eBay account. We list products that are available on Amazon. When a customer pays on eBay, we buy that item on Amazon with your card and handle shipping and customer service. You are not buying stock ahead of a sale.</p><p>There is no upfront fee. You only pay us from real profit: at the end of the month we add up net profit and invoice our 60%. You pay that invoice by Zelle. You keep 40%, and you keep your card points or cashback.</p><p>Every month you get a spreadsheet of every order — sale price, cost, eBay fees, and profit — plus the totals. Compare it with your bank payouts and your card statement whenever you want. The sales are also sitting in your own eBay account. If you want to talk it through, WhatsApp is the direct line. You can reach us there anytime.</p></div></div></details><details id="faq-legal" class="disclose"><summary><span>Is this legal? What about taxes?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-body"><div><p>This is ordinary retail arbitrage, also called dropshipping, on your own seller account. An item sells on eBay, then it is purchased and shipped to that customer. The sales are in your name. eBay pays out to your bank.</p><p>We don’t give legal or tax advice. Because the sales and the payouts are yours, talk to your own accountant about how to report the income and the costs. We’re not the right people to answer that.</p></div></div></details><details id="faq-work" class="disclose"><summary><span>Do I need to do anything day to day?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-body"><div><p>No. Research, listings, pricing, Amazon orders, tracking, buyer messages, returns, and cancellations are the team’s work.</p><p>Your side is the accounts, the card those orders go on, and a reply when eBay or Amazon sends a verification code. That code part is occasional. It isn’t optional when it happens.</p></div></div></details><details id="faq-upfront" class="disclose"><summary><span>Do I pay anything upfront?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-body"><div><p>No. There is no setup fee and no monthly retainer. You pay once a month, by Zelle, for 60% of that month’s net profit, after you’ve seen the spreadsheet and the invoice. If there isn’t profit, there isn’t a share to invoice.</p></div></div></details><details id="faq-split" class="disclose"><summary><span>How does the 60/40 split work?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-body"><div><p>Net profit is what’s left after the Amazon product cost, eBay fees, and the Amazon Prime membership cost. We take 60%. You keep 40%. Card cashback or points are yours on top of that — they are not part of the split.</p><p>The sample statement on this page is one example of that math. It is not a forecast.</p></div></div></details><details id="faq-capital" class="disclose"><summary><span>I don’t have a credit card, or I don’t have capital.</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-body"><div><p>Nothing is bought until a customer has already paid on eBay. We are not asking you to fund a pile of unsold inventory, and we don’t charge you to start.</p><p>You do need a card with a decent limit. The card pays Amazon after the sale. eBay’s payout goes to your bank, and that payout often arrives after the Amazon charge. A few orders can be on the card at once. If the card can’t carry that gap, the store can’t fulfill. Points and cashback on those purchases stay with you.</p></div></div></details><details id="faq-card" class="disclose"><summary><span>Why do you need my card at all?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-body"><div><p>eBay pays your bank, not us. The Amazon purchase has to be paid by someone, and it’s paid with your card so the order, the payout, and the rewards all stay on your side. We only charge it after the customer has paid.</p></div></div></details><details id="faq-amazon" class="disclose"><summary><span>I’m worried about risking my Amazon account.</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-body"><div><p>Amazon is used as a buyer account. We purchase items there for customers who already bought on eBay. We are not listing or selling on your Amazon account.</p><p>That’s separate from eBay. The selling happens on your eBay account, and that account does the marketplace’s normal selling work: listings, orders, messages, returns. How we run it is described under account safety. Nothing there is a guarantee that a marketplace won’t limit an account.</p></div></div></details><details id="faq-why-ebay" class="disclose"><summary><span>Why do you need my eBay account?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-body"><div><p>Listing and selling limits are per account, and eBay will not keep pushing more and more products out of one account. Your account is how your store has its own room to sell. We do this on our own accounts too, for the same reason.</p></div></div></details><details id="faq-aliexpress" class="disclose"><summary><span>I only have eBay, or eBay and AliExpress.</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-body"><div><p>Message us and tell us exactly what you have. We’ll go over what is possible. Most stores we run are Amazon products listed on eBay. Some stores also run eBay-to-eBay, for example auto parts.</p><p>We won’t promise a model fits until we’ve talked. If Amazon isn’t in the picture, that’s a conversation, not a yes on this page.</p></div></div></details><details id="faq-new" class="disclose"><summary><span>My accounts are new. Should I create accounts?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-body"><div><p>If you don’t have eBay or Amazon yet, we can guide you through opening them. New accounts are fine to start. They take longer to ramp up.</p><p>Older accounts are much better. eBay already trusts them, limits are usually in a better place, and they start selling faster. Recent purchase history on an account helps. It does not replace account age. If you have an older account sitting around, use that one.</p></div></div></details><details id="faq-who" class="disclose"><summary><span>Who is the person on my account?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-body"><div><p>A dedicated team member manages each store. That person handles the listings, the orders, and the customer messages for your account. We currently run 40+ active client stores. Some of those also run eBay-to-eBay, for example auto parts.</p></div></div></details><details id="faq-code" class="disclose"><summary><span>Why do you need verification codes?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-body"><div><p>eBay and Amazon sometimes send a code to the account owner when we log in or confirm an action. The code goes to you, because it’s your account. We ask you to pass it along.</p><p>A quick reply keeps things running. We don’t ask on a schedule, and we don’t ask for a code when the platform hasn’t sent one.</p></div></div></details><details id="faq-returns" class="disclose"><summary><span>What if an item is returned or a buyer cancels?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-body"><div><p>We handle the return or the cancellation with the buyer. If the sale comes apart, that money is not profit. You’ll see it in the monthly spreadsheet along with the orders that did complete.</p></div></div></details><details id="faq-price" class="disclose"><summary><span>What if Amazon raises the price after the eBay sale?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-body"><div><p>We purchase only after the sale. If Amazon’s price has moved by the time we buy, that order’s profit changes with it. The spreadsheet shows the price we actually paid, not the price we hoped for.</p><p>We price listings with movement in mind. We still can’t promise that every order stays as profitable as it looked when it was listed.</p></div></div></details><details id="faq-customers" class="disclose"><summary><span>Who talks to customers?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-body"><div><p>We do. Buyer messages, tracking questions, cancellations, and returns are handled by the team on the store.</p></div></div></details><details id="faq-see" class="disclose"><summary><span>Can I see my orders?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-body"><div><p>Yes. Each month you get a spreadsheet of every order: sale price, cost, eBay fees, and profit, plus the totals. Line it up against your bank and your card whenever you want. The store is also your eBay account, so the sales are visible there.</p></div></div></details><details id="faq-stop" class="disclose"><summary><span>Can I stop anytime?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-body"><div><p>Yes. Reach out whenever you want to stop — WhatsApp is the fastest way — and we’ll wind the store down with you.</p></div></div></details><details id="faq-pay" class="disclose"><summary><span>How do I pay you?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-body"><div><p>By Zelle, once a month, for our 60% of that month’s net profit. The invoice comes with the spreadsheet. There is nothing to pay before the month has actually been tallied.</p></div></div></details><details id="faq-income" class="disclose"><summary><span>How much can I make?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-body"><div><p>It depends on the account. Older accounts that eBay already trusts tend to start selling sooner and have more room to list. New accounts take longer. We don’t promise a monthly income, a first sale date, or a profit figure.</p><p>The statement on this page is an example so you can see the split. Results vary. Your orders will not match those numbers.</p></div></div></details><details id="faq-safe" class="disclose"><summary><span>Is my information safe?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-body"><div><p>We use your eBay login, your Amazon login, and your card to run the store: listing, buying after a sale, and customer service. You can see that activity in your own accounts and on the monthly spreadsheet.</p><p>Don’t send a verification code to anyone who isn’t already in this conversation with you. If a message asking for a code feels off, ask us on the WhatsApp thread you started from this site.</p></div></div></details></div></div></div></section><section id="contact" class="frame "><div class="column"><span class="rivet" style="left:-0.5px;top:-0.5px;translate:-50% -50%"></span><span class="rivet" style="right:-0.5px;top:-0.5px;translate:50% -50%"></span><div class="column-pad"><div class="contact-grid"><div><p class="eyebrow">Contact</p><h2 class="display section-title">WhatsApp is the way in.</h2><p class="prose">Most people message us there. If you’ve read this page, you already have the model, the split, and what we need from you — lead with your accounts.</p><p class="prose">Prefer a form? Leave your name, a number, and a note. We reply to both.</p></div><div class="panel"><button data-glass-host="" class="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full font-semibold whitespace-nowrap select-none outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 aria-disabled:opacity-40 [&amp;_svg]:shrink-0 h-12 gap-2 px-6 text-[15px] [&amp;_svg]:size-[18px]  bg-[#e4c06a] text-[#1c1408] w-full" data-slot="button" type="button"><canvas aria-hidden="true" style="position:absolute;z-index:-1;max-width:none;pointer-events:none;width:0;height:0"></canvas>Message on WhatsApp</button><div class="or">or have us reach out</div><form class="form" id="contactForm" action="https://formspree.io/f/mojneebb" method="POST"><label>Name<input type="text" autoComplete="name" required="" name="name"/></label><label>WhatsApp / Phone<input type="tel" autoComplete="tel" required="" name="phone"/></label><label>Message<textarea name="message" required=""></textarea></label><button data-glass-host="" class="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full font-semibold whitespace-nowrap select-none outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 aria-disabled:opacity-40 [&amp;_svg]:shrink-0 h-12 gap-2 px-6 text-[15px] [&amp;_svg]:size-[18px]  w-full bg-[#e4c06a] text-[#1c1408]" data-slot="button" type="submit"><canvas aria-hidden="true" style="position:absolute;z-index:-1;max-width:none;pointer-events:none;width:0;height:0"></canvas>Send</button></form></div></div></div></div></section></main><footer class="site-footer"><p>© 2026 Auto Hustle<br/>Not affiliated with eBay Inc. or Amazon.com Inc.<br/>Developed by: SevDev<br/>Glass components from<!-- --> <a href="https://github.com/bilalgursen/liquid-glass">Liquid Glass UI</a> by Bilal Abdullah Gürşen, MIT.</p></footer><button type="button" class="float-wa" aria-label="Message on WhatsApp"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M4 4.5A2.5 2.5 0 0 1 6.5 2h11A2.5 2.5 0 0 1 20 4.5v9A2.5 2.5 0 0 1 17.5 16H9l-4.2 3.2c-.7.5-1.8 0-1.8-.9V4.5z"></path></svg></button></div>
+    <noscript>
+      <div class="noscript">
+        <p><strong>Auto Hustle</strong> runs an eBay store on your own accounts. $0 upfront. Profit is split 60/40.</p>
+        <p>
+          <a href="https://wa.me/19295857486?text=Hey%2C%20I%20want%20to%20start%20the%20eBay%20dropshipping.%20I%20saw%20your%20website."
+            >Message on WhatsApp</a
+          >
         </p>
-    </footer>
-
-    <script>
-        lucide.createIcons();
-
-        // --- Configuration ---
-        const waNumbers = [
-            "19295857486"
-        ];
-       
-        // FAQ Toggle
-        function toggleFAQ(element) {
-            const item = element.parentElement;
-            const wasActive = item.classList.contains('active');
-            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
-            if (!wasActive) item.classList.add('active');
-        }
-
-        // WhatsApp Load Balancer
-        function getAssignedWaNumber() {
-            const storageKey = 'autoHustle_assigned_wa';
-            let assignedNum = localStorage.getItem(storageKey);
-
-            if (!assignedNum) {
-                const randomIndex = Math.floor(Math.random() * waNumbers.length);
-                assignedNum = waNumbers[randomIndex];
-                localStorage.setItem(storageKey, assignedNum);
-            }
-            return assignedNum;
-        }
-
-        function openWhatsApp() {
-            const number = getAssignedWaNumber();
-            const message = "Hey, I want to start the eBay dropshipping. I saw your website.";
-            const url = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
-            window.open(url, '_blank');
-        }
-    </script>
-</body>
+        <form action="https://formspree.io/f/mojneebb" method="POST">
+          <label>Name <input type="text" name="name" required /></label>
+          <label>WhatsApp / Phone <input type="tel" name="phone" required /></label>
+          <label>Message <textarea name="message" required></textarea></label>
+          <button type="submit">Send</button>
+        </form>
+        <p>Not affiliated with eBay Inc. or Amazon.com Inc.</p>
+      </div>
+    </noscript>
+  </body>
 </html>
