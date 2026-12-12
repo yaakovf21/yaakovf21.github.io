@@ -44,6 +44,12 @@ a {
   text-decoration: none;
 }
 
+/* Unlayered link color must not paint the dark glass pills black. */
+a[data-glass-host].text-white,
+button[data-glass-host].text-white {
+  color: #fff;
+}
+
 :focus-visible {
   outline: 2px solid #2788f5;
   outline-offset: 3px;
