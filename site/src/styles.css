@@ -1,94 +1,481 @@
 @import 'tailwindcss';
 
+/* `dark:` follows <html data-theme="dark"> (set before paint by site/head-script.ts). */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
 @theme {
   --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Display: page titles and landing headings only. One weight (400), so never pair with font-semibold. */
   --font-display: 'Cal Sans', 'Geist', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Type scale: one size per role, in rem so the reader's font size still applies. Tailwind's
+     own sizes (text-sm…) stay untouched: the demos use them and must match users' projects.
+     Display sizes on the landing page are one-offs. Register new names in src/lib/utils.ts. */
+  --text-micro: 0.6875rem; /* 11px: badges, mono tags */
+  --text-micro--line-height: 1.5;
+  --text-caption: 0.75rem; /* 12px: captions, eyebrows, meta */
+  --text-caption--line-height: 1.5;
+  --text-ui: 0.8125rem; /* 13px: controls, navigation, tables, code */
+  --text-ui--line-height: 1.5;
+  --text-body-sm: 0.875rem; /* 14px: short secondary text */
+  --text-body-sm--line-height: 1.5;
+  --text-body: 0.9375rem; /* 15px: running text */
+  --text-body--line-height: 1.7;
+  --text-lead: 1.0625rem; /* 17px: page descriptions */
+  --text-lead--line-height: 1.6;
+  --text-title: 1.375rem; /* 22px: section headings */
+  --text-title--line-height: 1.25;
+
+  /* Motion. Enter/exit: --ease-out. On-screen moves: --ease-in-out. Sliding highlights: --ease-drawer. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-css: cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
+/* Site tokens. The glass reads its surface from the nearest opaque background, so
+   previews just sit on --stage. Every text token clears 4.5:1 on the surfaces it is used on. */
 :root {
-  --background: #f5f5f7;
+  /* Height of the band above the header (site/gaza-band.tsx; on the landing page only). */
+  --band: 2.25rem;
+  --background: #fbfbfc;
   --foreground: #0b0b0c;
-  --muted: #5c5c66;
+  --muted: #f3f3f5;
+  --muted-foreground: #66666e;
+  /* Tertiary text: 4.5:1 on every surface but the stage. */
   --faint: #6e6e75;
-  --line: rgba(10, 10, 14, 0.08);
-  --glass-surface: #ececee;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  color-scheme: light;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+  --stage: #ececee;
+  --code: #f6f6f7;
+  --surface: #ffffff;
+
+  /* The brand blue: text selection. Focus rings use --ring (3:1 on every surface). */
+  --brand: #3291ff;
+  --ring: #2788f5;
+
+  /* The frame: rails and dividers, and the rivets where they meet. */
+  --rail: rgba(10, 20, 40, 0.075);
+  --node: rgba(10, 20, 40, 0.2);
+
+  --kind-new: #007044;
+  --kind-improved: #1b5bcc;
+  --kind-fixed: #954f00;
+  --kind-removed: #b4234a;
+
+  --tok-keyword: #b4237e;
+  --tok-string: #0a7d55;
+  --tok-tag: #2463d6;
+  --tok-attr: #8a4f00;
+  --tok-comment: #707078;
+
+  /* shadcn/ui roles (src/components/ui), pointed at the site tokens. `accent` is shadcn's
+     hover surface, not a hue; the brand blue is --brand. */
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--background);
+  --popover-foreground: var(--foreground);
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --secondary: var(--muted);
+  --secondary-foreground: var(--foreground);
+  --accent: var(--muted);
+  --accent-foreground: var(--foreground);
+  --destructive: var(--kind-removed);
+  --input: var(--border-strong);
+
+  interpolate-size: allow-keywords;
 }
 
-html {
-  scroll-padding-top: 5.25rem;
+[data-theme='dark'] {
+  --background: #08090a;
+  --foreground: #f4f4f5;
+  --muted: #131416;
+  --muted-foreground: #8e8f98;
+  --faint: #7c7d85;
+  --border: rgba(255, 255, 255, 0.075);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --stage: #121315;
+  --code: #0d0e10;
+  --surface: #0d0e10;
+
+  --ring: #3291ff;
+
+  --rail: rgba(220, 230, 255, 0.08);
+  --node: rgba(220, 230, 255, 0.24);
+
+  --kind-new: #4fd6a0;
+  --kind-improved: #7cb0ff;
+  --kind-fixed: #f2c27b;
+  --kind-removed: #f58aa6;
+
+  --tok-keyword: #f37ac2;
+  --tok-string: #6fd3a3;
+  --tok-tag: #7cb0ff;
+  --tok-attr: #f2c27b;
+  --tok-comment: #7b7b85;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-faint: var(--faint);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-stage: var(--stage);
+  --color-code: var(--code);
+  --color-surface: var(--surface);
+  --color-rail: var(--rail);
+  --color-brand: var(--brand);
+  --color-ring: var(--ring);
+  --color-kind-new: var(--kind-new);
+  --color-kind-improved: var(--kind-improved);
+  --color-kind-fixed: var(--kind-fixed);
+  --color-kind-removed: var(--kind-removed);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-input: var(--input);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+  /* What the controls' glass (controls/glass/runtime.ts) bends where nothing is drawn: the stage they sit on. */
+  :root {
+    --glass-surface: var(--stage);
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    overflow-x: clip;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--brand) 25%, transparent);
+  }
+  /* One focus style for the whole site, shadcn components included. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  button,
+  a,
+  summary,
+  [role='button'],
+  [role='slider'],
+  [role='switch'],
+  [role='tab'] {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Press: 0.96 over 150ms, never when disabled. It carries the whole transition list, so it is
+   the only transition utility an element needs. */
+@utility press {
+  transition-property: color, background-color, border-color, box-shadow, opacity, scale;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-out);
+  &:not(:disabled):active {
+    scale: 0.96;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:not(:disabled):active {
+      scale: 1;
+    }
+  }
+}
+
+/* Syntax tokens (site/code.tsx). */
+.tok-keyword { color: var(--tok-keyword); }
+.tok-string { color: var(--tok-string); }
+.tok-tag { color: var(--tok-tag); }
+.tok-attr { color: var(--tok-attr); }
+.tok-comment { color: var(--tok-comment); font-style: italic; }
+
+/* ── The frame ──────────────────────────────────────────────────────────────
+   One faint line style: rails at the column edges and a few full-bleed dividers, with a
+   rivet only where a rail meets a divider. Everything else is space. The only grid on
+   the site is the one the glass bends, inside the Press scene, centred on the glass. */
+
+.rivet {
+  position: absolute;
+  z-index: 2;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
   background: var(--background);
+  box-shadow: 0 0 0 1px var(--node);
+  pointer-events: none;
 }
 
-body {
-  margin: 0;
-  color: var(--foreground);
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  line-height: 1.55;
-  background:
-    radial-gradient(900px 520px at 78% -8%, rgba(255, 255, 255, 0.95), transparent 58%),
-    radial-gradient(640px 420px at 8% 12%, rgba(190, 196, 208, 0.45), transparent 62%),
-    radial-gradient(520px 380px at 50% 100%, rgba(210, 214, 222, 0.5), transparent 60%),
-    linear-gradient(180deg, #fbfbfc 0%, #f3f3f5 42%, #ececee 100%);
-  -webkit-font-smoothing: antialiased;
+/* ── The band above the header (site/gaza-band.tsx) ─────────────────────────
+   The track is two equal halves and rewinds after travelling one. It pauses under the
+   pointer or keyboard focus. The window fades the text out at both ends (--edge wide) and
+   the progressive blur layers sit on top of that. Reduced motion: no run, no blur, one
+   centred message. */
+@keyframes band-run {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.band-window {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent);
+}
+.band-track {
+  animation: band-run 48s linear infinite;
+}
+.band:focus-visible .band-track {
+  animation-play-state: paused;
+}
+@media (hover: hover) and (pointer: fine) {
+  .band:hover .band-track {
+    animation-play-state: paused;
+  }
+}
+.band-still {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .band-window,
+  .band-blur {
+    display: none;
+  }
+  .band-still {
+    display: flex;
+  }
 }
 
-img {
-  max-width: 100%;
+/* ── Entrance ───────────────────────────────────────────────────────────────
+   Pure CSS so it runs before hydration. Once per session: the head script and the
+   landing page set <html data-entered>, which turns it off. */
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(var(--rise, 20%));
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+/* The product shot wipes in from the top: a soft mask edge travelling down (Linear's
+   image wipe, turned vertical). The mask exists only while the entrance plays. */
+@keyframes wipe-in {
+  from {
+    opacity: 0.2;
+    -webkit-mask-position: 0 150%;
+    mask-position: 0 150%;
+  }
+  to {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-entered]) .enter {
+    animation: rise-in 1s var(--ease-css) both;
+    animation-delay: var(--d, 0s);
+  }
+  html:not([data-entered]) .enter-fade {
+    animation: fade-in 1.2s var(--ease-css) both;
+    animation-delay: var(--d, 0s);
+  }
+  html:not([data-entered]) .wipe {
+    -webkit-mask-image: linear-gradient(to bottom, #000 25%, rgb(0 0 0 / 0.9) 50%, transparent);
+    mask-image: linear-gradient(to bottom, #000 25%, rgb(0 0 0 / 0.9) 50%, transparent);
+    -webkit-mask-size: 100% 400%;
+    mask-size: 100% 400%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    animation: wipe-in 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--d, 0s);
+  }
+}
+
+/* ── Overlays (shadcn on Radix) ─────────────────────────────────────────────
+   Radix keeps a closing overlay mounted until its animation ends, so enter and exit are
+   keyframes on data-state. The header panel pops in and morphs between menus (its size
+   follows --radix-navigation-menu-viewport-*); a menu's content slides 40px from the side
+   it comes from. The phone menu drops 12px. Exits are shorter than enters. Reduced
+   motion: opacity only. */
+
+@keyframes pop-out {
+  to {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+@keyframes slide-from-start {
+  from {
+    opacity: 0;
+    translate: -12px 0;
+    filter: blur(2px);
+  }
+}
+@keyframes slide-from-end {
+  from {
+    opacity: 0;
+    translate: 12px 0;
+    filter: blur(2px);
+  }
+}
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    translate: 0 -12px;
+    filter: blur(4px);
+  }
+}
+@keyframes drop-out {
+  to {
+    opacity: 0;
+    translate: 0 -12px;
+    filter: blur(4px);
+  }
+}
+
+/* On open the panel's size starts as `auto`; with the page-wide allow-keywords it would grow
+   from nothing. Only a switch between two measured menus morphs. */
+[data-slot='navigation-menu-viewport'] {
+  interpolate-size: numeric-only;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The panel opens on hover, so it comes in on a transition: swept over the dock, or left and
+     come back to before it has gone, it carries on from where it is instead of starting again.
+     (It leaves on a keyframe: Radix keeps it in the page until that has played.) */
+  [data-slot='navigation-menu-viewport'] {
+    transition:
+      width 220ms var(--ease-out),
+      height 220ms var(--ease-out),
+      opacity 180ms var(--ease-out),
+      scale 180ms var(--ease-out);
+  }
+  [data-slot='navigation-menu-viewport'][data-state='open'] {
+    @starting-style {
+      opacity: 0;
+      scale: 0.98;
+    }
+  }
+  [data-slot='navigation-menu-viewport'][data-state='closed'] {
+    animation: pop-out 120ms var(--ease-out) forwards;
+  }
+  [data-slot='navigation-menu-content'][data-motion='from-start'] {
+    animation: slide-from-start 220ms var(--ease-out);
+  }
+  [data-slot='navigation-menu-content'][data-motion='from-end'] {
+    animation: slide-from-end 220ms var(--ease-out);
+  }
+  [data-slot='navigation-menu-content'][data-motion^='to-'] {
+    animation: fade-out 120ms var(--ease-out) forwards;
+  }
+  [data-slot='sheet-content'][data-state='open'] {
+    animation: drop-in 300ms var(--ease-out);
+  }
+  [data-slot='sheet-content'][data-state='closed'] {
+    animation: drop-out 150ms var(--ease-out) forwards;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slot='navigation-menu-viewport'][data-state='open'],
+  [data-slot='sheet-content'][data-state='open'] {
+    animation: fade-in 150ms ease-out;
+  }
+  [data-slot='navigation-menu-viewport'][data-state='closed'],
+  [data-slot='sheet-content'][data-state='closed'],
+  [data-slot='navigation-menu-content'][data-motion^='to-'] {
+    animation: fade-out 150ms ease-out forwards;
+  }
+}
+
+/* ── Disclosure: <details> that opens with height + blur ────────────────── */
+
+details.disclose::details-content {
+  height: 0;
+  overflow: clip;
+  opacity: 0;
+  filter: blur(2px);
+  transition:
+    height 0.3s var(--ease-out),
+    opacity 0.3s var(--ease-out),
+    filter 0.3s var(--ease-out),
+    content-visibility 0.3s allow-discrete;
+}
+details.disclose[open]::details-content {
   height: auto;
-  display: block;
+  opacity: 1;
+  filter: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  details.disclose::details-content {
+    filter: none;
+    transition:
+      opacity 0.15s ease,
+      content-visibility 0.15s allow-discrete;
+  }
+}
+details > summary::-webkit-details-marker {
+  display: none;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+/* ── Copy feedback: the two icons cross-fade (scale 0.25 → 1, blur 4px → 0) ── */
+
+.icon-swap {
+  display: grid;
+}
+.icon-swap > * {
+  grid-area: 1 / 1;
+  transition:
+    opacity 200ms var(--ease-out),
+    scale 200ms var(--ease-out),
+    filter 200ms var(--ease-out);
+}
+.icon-swap > [data-shown='false'] {
+  opacity: 0;
+  scale: 0.25;
+  filter: blur(4px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .icon-swap > * {
+    transition: opacity 150ms ease-out;
+  }
+  .icon-swap > [data-shown='false'] {
+    scale: 1;
+    filter: none;
+  }
 }
 
+/* Tinted glass with text-white must stay white. The page color otherwise inherits onto the link. */
 a[data-glass-host].text-white,
 button[data-glass-host].text-white {
   color: #fff;
-}
-
-:focus-visible {
-  outline: 2px solid #2788f5;
-  outline-offset: 3px;
-}
-
-[data-glass-host]:focus-visible {
-  outline: none;
-}
-
-.wash {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.wash-a,
-.wash-b {
-  position: absolute;
-  border-radius: 999px;
-}
-
-.wash-a {
-  width: min(46rem, 70vw);
-  height: min(46rem, 70vw);
-  right: -8%;
-  top: -12%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(214, 218, 226, 0.35) 42%, transparent 70%);
-}
-
-.wash-b {
-  width: min(36rem, 60vw);
-  height: min(36rem, 60vw);
-  left: -12%;
-  top: 8%;
-  background: radial-gradient(circle, rgba(176, 184, 198, 0.28) 0%, transparent 68%);
 }
 
 .skip {
@@ -103,701 +490,6 @@ button[data-glass-host].text-white {
   padding: 0.5rem 0.8rem;
   font-weight: 600;
 }
-
 .skip:focus {
   transform: none;
-}
-
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  background: #f7f7f8;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow: 0 1px 0 rgba(10, 10, 14, 0.04), 0 12px 30px rgba(10, 10, 14, 0.03);
-}
-
-.bar,
-.nav-scroll,
-.wrap {
-  width: min(1080px, calc(100% - 2rem));
-  margin-inline: auto;
-}
-
-.bar {
-  min-height: 4.25rem;
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-right: auto;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  font-size: 0.75rem;
-}
-
-.brand img {
-  width: 2.15rem;
-  height: 2.15rem;
-  object-fit: contain;
-}
-
-.nav-desktop {
-  display: none;
-  align-items: center;
-  gap: 1.35rem;
-}
-
-.nav-desktop a,
-.nav-scroll a {
-  color: var(--muted);
-  font-size: 0.84rem;
-  font-weight: 500;
-  transition: color 0.2s var(--ease);
-}
-
-.nav-desktop a:hover,
-.nav-scroll a:hover {
-  color: var(--foreground);
-}
-
-.nav-scroll {
-  display: flex;
-  gap: 1.1rem;
-  overflow-x: auto;
-  padding: 0 0 0.7rem;
-  scrollbar-width: none;
-}
-
-.nav-scroll a {
-  flex: none;
-  min-height: 2.75rem;
-  display: inline-flex;
-  align-items: center;
-}
-
-.nav-scroll::-webkit-scrollbar {
-  display: none;
-}
-
-@media (min-width: 900px) {
-  .nav-desktop {
-    display: flex;
-  }
-  .nav-scroll {
-    display: none;
-  }
-}
-
-.nav-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 2.5rem;
-  padding: 0 1rem;
-  border-radius: 999px;
-  background: #111113;
-  color: #fff;
-  font-size: 0.84rem;
-  font-weight: 600;
-  flex: none;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 18px rgba(10, 10, 14, 0.12);
-  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
-}
-
-.nav-cta:hover {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 24px rgba(10, 10, 14, 0.16);
-}
-
-.nav-cta:active {
-  transform: scale(0.98);
-}
-
-.hero {
-  padding: 2.75rem 0 0.5rem;
-}
-
-.hero-grid {
-  display: grid;
-  gap: 1.75rem;
-  align-items: center;
-}
-
-@media (min-width: 960px) {
-  .hero-grid {
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 3rem;
-    min-height: 26rem;
-  }
-}
-
-@media (max-width: 959px) {
-  .hero-logo {
-    order: -1;
-  }
-}
-
-.display {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.045em;
-  line-height: 0.96;
-}
-
-.hero .display {
-  font-size: clamp(2.65rem, 6.4vw, 4.75rem);
-  max-width: 11ch;
-}
-
-.lede,
-.section-head p,
-.section > p,
-.split > div > p {
-  margin: 1.1rem 0 0;
-  max-width: 34rem;
-  color: var(--muted);
-  font-size: 1.05rem;
-  letter-spacing: -0.011em;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.6rem;
-}
-
-.hero-logo img {
-  width: min(100%, 22rem);
-  margin-inline: auto;
-  filter: drop-shadow(0 18px 30px rgba(10, 10, 14, 0.08));
-}
-
-.stats,
-.grid-3,
-.ticks {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.85rem;
-  margin-top: 2.25rem;
-}
-
-@media (min-width: 800px) {
-  .stats,
-  .grid-3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.stat,
-.card,
-.sheet {
-  height: 100%;
-  color: var(--foreground);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.85),
-    0 1px 1px rgba(10, 10, 14, 0.04),
-    0 16px 40px rgba(10, 10, 14, 0.06);
-}
-
-.stat {
-  padding: 1.25rem 1rem 1.3rem;
-  text-align: center;
-}
-
-.stat strong {
-  display: block;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(1.8rem, 3vw, 2.35rem);
-  letter-spacing: -0.04em;
-  line-height: 1;
-}
-
-.stat span {
-  display: block;
-  margin-top: 0.45rem;
-  color: var(--muted);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.section {
-  padding: 4.5rem 0 0.25rem;
-}
-
-.section-head,
-.center {
-  text-align: center;
-}
-
-.section-head p,
-.center + .faq,
-.contact {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.section .display {
-  font-size: clamp(2rem, 4vw, 2.75rem);
-}
-
-.section-head p {
-  margin-top: 0.7rem;
-}
-
-.grid-3 {
-  display: grid;
-  gap: 0.9rem;
-  margin-top: 1.6rem;
-}
-
-.grid-3 > li {
-  min-width: 0;
-  transition: transform 0.35s var(--ease);
-}
-
-.card {
-  padding: 1.25rem 1.25rem 1.35rem;
-}
-
-.card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.icon {
-  width: 2.4rem;
-  height: 2.4rem;
-  display: grid;
-  place-items: center;
-  border-radius: 0.8rem;
-  color: #2a2a2e;
-  background: rgba(255, 255, 255, 0.55);
-  box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(10, 10, 14, 0.05);
-}
-
-.num {
-  color: var(--faint);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-}
-
-.card h3 {
-  margin: 1rem 0 0;
-  font-size: 1.15rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.card p {
-  margin: 0.45rem 0 0;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
-.note {
-  margin-top: 0.9rem;
-  padding: 0.7rem 0.75rem;
-  border-radius: 0.85rem;
-  background: rgba(255, 255, 255, 0.55);
-  box-shadow: inset 0 1px 0 #fff;
-  font-size: 0.86rem;
-}
-
-.split {
-  display: grid;
-  gap: 1.75rem;
-  align-items: center;
-}
-
-@media (min-width: 960px) {
-  .split {
-    grid-template-columns: 0.92fr 1.08fr;
-    gap: 3rem;
-  }
-}
-
-.share {
-  display: flex;
-  height: 2.6rem;
-  margin-top: 1.35rem;
-  border-radius: 999px;
-  overflow: hidden;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 20px rgba(10, 10, 14, 0.06);
-}
-
-.share span {
-  display: grid;
-  place-items: center;
-  height: 100%;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-}
-
-.share-us {
-  width: 60%;
-  background: #1a1a1c;
-  color: #fff;
-  border-radius: 999px 0 0 999px;
-}
-
-.share-you {
-  width: 40%;
-  background: #c5c5cc;
-  color: #111113;
-  border-radius: 0 999px 999px 0;
-}
-
-.ticks {
-  margin-top: 1.15rem;
-}
-
-.ticks li {
-  position: relative;
-  padding: 0.4rem 0 0.4rem 1.15rem;
-  color: var(--muted);
-}
-
-.ticks li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.85rem;
-  width: 0.38rem;
-  height: 0.38rem;
-  border-radius: 999px;
-  background: #8d8d96;
-}
-
-.sheet {
-  padding: 1.25rem 1.3rem 1.05rem;
-}
-
-.sheet-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-bottom: 0.8rem;
-  margin-bottom: 0.45rem;
-  border-bottom: 1px solid var(--line);
-  font-size: 0.7rem;
-  font-weight: 650;
-  letter-spacing: 0.08em;
-}
-
-.live {
-  color: #1f7a45;
-}
-
-.sheet dl {
-  margin: 0;
-}
-
-.sheet dl div {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.48rem 0;
-}
-
-.sheet dt {
-  color: var(--muted);
-}
-
-.sheet dd {
-  margin: 0;
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: 'tnum';
-}
-
-.sheet .strong,
-.sheet .total {
-  color: var(--foreground);
-  font-weight: 650;
-}
-
-.sheet .strong dt,
-.sheet .total dt,
-.sheet .strong dd,
-.sheet .total dd {
-  color: inherit;
-  font-weight: inherit;
-}
-
-.sheet .total {
-  margin-top: 0.25rem;
-  padding-top: 0.7rem;
-  border-top: 1px solid var(--line);
-}
-
-.fine {
-  margin: 0.85rem 0 0;
-  text-align: center;
-  color: var(--faint);
-  font-size: 0.75rem;
-}
-
-.faq {
-  max-width: 42rem;
-  margin: 1.4rem auto 0;
-  display: grid;
-  gap: 0.65rem;
-}
-
-.faq details {
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: 1.15rem;
-  background: rgba(255, 255, 255, 0.55);
-  backdrop-filter: blur(16px) saturate(1.2);
-  -webkit-backdrop-filter: blur(16px) saturate(1.2);
-  box-shadow: inset 0 1px 0 #fff, 0 10px 28px rgba(10, 10, 14, 0.04);
-  padding: 0 1.05rem;
-}
-
-.faq summary {
-  list-style: none;
-  cursor: pointer;
-  min-height: 3.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-}
-
-.faq summary::-webkit-details-marker {
-  display: none;
-}
-
-.plus {
-  width: 1.7rem;
-  height: 1.7rem;
-  border-radius: 999px;
-  display: grid;
-  place-items: center;
-  color: var(--faint);
-  background: rgba(255, 255, 255, 0.7);
-  box-shadow: inset 0 1px 0 #fff;
-  transition: transform 0.25s var(--ease);
-}
-
-.faq details[open] .plus {
-  transform: rotate(45deg);
-}
-
-.faq-body {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.32s var(--ease);
-}
-
-.faq details[open] .faq-body {
-  grid-template-rows: 1fr;
-}
-
-.faq-body > div {
-  overflow: hidden;
-}
-
-.faq-body p {
-  margin: 0 0 1rem;
-  color: var(--muted);
-}
-
-.contact {
-  max-width: 32rem;
-  margin: 1.4rem auto 0;
-  padding: 1.25rem;
-  border-radius: 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  background: rgba(255, 255, 255, 0.62);
-  backdrop-filter: blur(18px) saturate(1.2);
-  -webkit-backdrop-filter: blur(18px) saturate(1.2);
-  box-shadow: inset 0 1px 0 #fff, 0 18px 40px rgba(10, 10, 14, 0.06);
-}
-
-.or {
-  margin: 0.95rem 0 0.8rem;
-  text-align: center;
-  color: var(--faint);
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-form {
-  display: grid;
-  gap: 0.8rem;
-}
-
-form label {
-  display: grid;
-  gap: 0.35rem;
-  color: var(--faint);
-  font-size: 0.72rem;
-  font-weight: 650;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-form input,
-form textarea {
-  width: 100%;
-  box-sizing: border-box;
-  font: inherit;
-  font-size: 16px;
-  letter-spacing: 0;
-  font-weight: 450;
-  text-transform: none;
-  color: var(--foreground);
-  background: rgba(255, 255, 255, 0.8);
-  border: 1px solid rgba(10, 10, 14, 0.08);
-  border-radius: 0.85rem;
-  padding: 0.8rem 0.85rem;
-  box-shadow: inset 0 1px 0 #fff;
-  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
-}
-
-form textarea {
-  min-height: 7rem;
-  resize: vertical;
-}
-
-form input:focus,
-form textarea:focus {
-  outline: none;
-  border-color: rgba(10, 10, 14, 0.28);
-  box-shadow: inset 0 1px 0 #fff, 0 0 0 4px rgba(10, 10, 14, 0.06);
-}
-
-.contact [data-glass-host] {
-  width: 100%;
-}
-
-.site-footer {
-  margin-top: 4.5rem;
-  border-top: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.45);
-}
-
-.foot {
-  padding: 2rem 0 5.5rem;
-  text-align: center;
-}
-
-.foot img {
-  width: 2rem;
-  height: 2rem;
-  margin: 0 auto 0.8rem;
-  object-fit: contain;
-}
-
-.foot p {
-  margin: 0;
-  color: var(--faint);
-  font-size: 0.75rem;
-  line-height: 1.7;
-}
-
-.foot a {
-  color: var(--muted);
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
-}
-
-.float {
-  position: fixed;
-  z-index: 40;
-  right: max(1rem, env(safe-area-inset-right));
-  bottom: max(1rem, env(safe-area-inset-bottom));
-  width: 3.25rem;
-  height: 3.25rem;
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.78);
-  color: #111113;
-  backdrop-filter: blur(14px);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  box-shadow: inset 0 1px 0 #fff, 0 10px 24px rgba(10, 10, 14, 0.1);
-  transition: transform 0.2s var(--ease);
-}
-
-.float:active {
-  transform: scale(0.96);
-}
-
-.reveal {
-  animation: rise 0.8s var(--ease) both;
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-}
-
-@media (max-width: 700px) {
-  .hero {
-    padding-top: 1.5rem;
-  }
-  .hero .display {
-    max-width: none;
-  }
-  .actions {
-    flex-direction: column;
-  }
-  .actions [data-glass-host] {
-    width: 100%;
-  }
-  .hero-logo img {
-    width: min(100%, 16rem);
-  }
-  .brand span {
-    display: none;
-  }
-  .float {
-    display: none;
-  }
-  .section {
-    padding-top: 3.25rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal,
-  .plus,
-  .faq-body,
-  .nav-cta,
-  .float,
-  .grid-3 > li {
-    animation: none;
-    transition: none;
-  }
-}
-
-@media (min-width: 960px) {
-  .grid-3 > li:hover {
-    transform: translateY(-3px);
-  }
 }
