@@ -1,37 +1,25 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 
 import { GlassButton, GlassCard } from '@/components/liquid-glass'
-import { facts, faq, nav, points, statement, steps } from './content'
+import { faq, nav, needs, never, onboarding, report, roles, split, steps, watch } from './content'
 import { openWhatsApp } from './whatsapp'
 
-function useLiveGlass() {
-  const [live, setLive] = useState(false)
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const sync = () => setLive(!mq.matches)
-    sync()
-    mq.addEventListener('change', sync)
-    return () => mq.removeEventListener('change', sync)
-  }, [])
-  return live
-}
-
-function Hot({
-  tone,
+function Cta({
   children,
   onClick,
   href,
+  tone = 'gold',
   wide = false,
-  size = 'xl',
+  size = 'lg',
 }: {
-  tone: 'go' | 'wa'
   children: string
   onClick?: () => void
   href?: string
+  tone?: 'gold' | 'quiet'
   wide?: boolean
-  size?: 'md' | 'lg' | 'xl'
+  size?: 'md' | 'lg'
 }) {
-  const look = `${tone === 'wa' ? 'bg-[#3dff9a] text-[#03140c]' : 'bg-[#ffc53d] text-[#1a0d00]'} ${wide ? 'w-full' : ''}`
+  const look = `${tone === 'gold' ? 'bg-[#e4c06a] text-[#1c1408]' : 'bg-[#1c1c1f] text-[#f6f1e6]'} ${wide ? 'w-full' : ''}`
   const button = href ? (
     <GlassButton asChild material="tinted" size={size} className={look}>
       <a href={href}>{children}</a>
@@ -41,26 +29,43 @@ function Hot({
       {children}
     </GlassButton>
   )
-  return (
-    <span className={`hot hot-${tone} ${wide ? 'is-wide' : ''}`}>
-      <span className="hot-shine" aria-hidden />
-      {button}
-    </span>
-  )
+  return <span className={`cta ${tone === 'gold' ? 'cta-gold' : 'cta-quiet'} ${wide ? 'is-wide' : ''}`}>{button}</span>
 }
 
-function Pane({ children, className = '' }: { children: ReactNode; className?: string }) {
-  const live = useLiveGlass()
+function Panel({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <GlassCard live={live} tint={0.34} blur={8} className={`pane ${className}`}>
+    <GlassCard tint={0.78} blur={8} className={`panel ${className}`}>
       {children}
     </GlassCard>
   )
 }
 
-export function App() {
-  const [hideFloat, setHideFloat] = useState(false)
+function Section({
+  id,
+  kicker,
+  title,
+  lede,
+  children,
+}: {
+  id: string
+  kicker: string
+  title: string
+  lede?: string
+  children: ReactNode
+}) {
+  return (
+    <section className="section wrap" id={id}>
+      <header className="section-head">
+        <p className="kicker">{kicker}</p>
+        <h2 className="display">{title}</h2>
+        {lede ? <p className="lede">{lede}</p> : null}
+      </header>
+      {children}
+    </section>
+  )
+}
 
+export function App() {
   useEffect(() => {
     const id = window.setTimeout(() => {
       document.documentElement.dataset.entered = ''
@@ -69,38 +74,20 @@ export function App() {
       } catch {
         /* private mode */
       }
-    }, 1200)
+    }, 900)
     return () => window.clearTimeout(id)
-  }, [])
-
-  useEffect(() => {
-    const el = document.getElementById('contact')
-    if (!el) return
-    const io = new IntersectionObserver(([entry]) => setHideFloat(entry.isIntersecting), { threshold: 0.2 })
-    io.observe(el)
-    return () => io.disconnect()
   }, [])
 
   return (
     <>
-      <div className="aurora" aria-hidden>
-        <span className="blob b1" />
-        <span className="blob b2" />
-        <span className="blob b3" />
-        <span className="blob b4" />
-        <span className="blob b5" />
-        <span className="blob b6" />
-      </div>
-
       <a className="skip" href="#main">
         Skip to content
       </a>
-
       <header className="site-header">
-        <div className="header-inner">
+        <div className="header-bar">
           <a className="brand" href="#top">
-            <img src="./logo-nav.png" alt="" width={44} height={44} />
-            <span className="brand-name">Auto Hustle</span>
+            <img src="./logo-nav.png" alt="" width={40} height={40} />
+            <span>Auto Hustle</span>
           </a>
           <nav className="nav-desktop" aria-label="Page">
             {nav.map((item) => (
@@ -109,8 +96,7 @@ export function App() {
               </a>
             ))}
           </nav>
-          <button type="button" className="header-hot" onClick={openWhatsApp}>
-            <span className="hot-shine" aria-hidden />
+          <button type="button" className="nav-wa" onClick={openWhatsApp}>
             WhatsApp
           </button>
         </div>
@@ -125,97 +111,158 @@ export function App() {
 
       <main id="main">
         <section className="hero wrap" id="top">
-          <div className="hero-copy enter">
-            <p className="eyebrow">Done-for-you eBay</p>
+          <div className="hero-copy">
+            <p className="kicker">Done-for-you eBay</p>
             <h1 className="display hero-title">Your store, run for you.</h1>
             <p className="lede">We list, fulfill, and handle customers. $0 upfront. You keep 40%.</p>
-            <div className="cta-row">
-              <Hot tone="wa" onClick={openWhatsApp}>
+            <div className="hero-actions">
+              <Cta tone="gold" onClick={openWhatsApp}>
                 Message on WhatsApp
-              </Hot>
-              <Hot tone="go" href="#how">
+              </Cta>
+              <Cta tone="quiet" href="#how">
                 How it works
-              </Hot>
+              </Cta>
             </div>
           </div>
-          <div className="logo-wrap enter">
-            <img
-              src="./logo-mark.png"
-              alt="Auto Hustle. A crowned man on a throne of Amazon boxes."
-            />
+          <div className="hero-logo">
+            <img src="./logo-mark.png" alt="Auto Hustle. A crowned man on a throne of Amazon boxes." />
           </div>
-          <ul className="facts">
-            {facts.map((fact) => (
-              <li key={fact.k}>
-                <Pane className="fact">
-                  <strong>{fact.k}</strong>
-                  <span>{fact.v}</span>
-                </Pane>
+        </section>
+
+        <Section id="how" kicker="How it works" title="Three steps.">
+          <ol className="cards cards-3">
+            {steps.map((step) => (
+              <li key={step.n}>
+                <Panel className="card">
+                  <span className="num">{step.n}</span>
+                  <h3>{step.t}</h3>
+                  <p>{step.d}</p>
+                </Panel>
+              </li>
+            ))}
+          </ol>
+        </Section>
+
+        <Section id="need" kicker="What you need" title="Four things." lede="No setup fee. No stock to buy in advance.">
+          <ul className="checks">
+            {needs.map((item) => (
+              <li key={item.t}>
+                <Panel className="check">
+                  <span className="mark" aria-hidden>
+                    ✓
+                  </span>
+                  <div>
+                    <h3>{item.t}</h3>
+                    <p>{item.d}</p>
+                  </div>
+                </Panel>
               </li>
             ))}
           </ul>
-        </section>
+        </Section>
 
-        <section className="wrap band" id="how">
-          <p className="eyebrow">How it works</p>
-          <h2 className="display section-title">Three steps. We do the selling.</h2>
-          <div className="steps">
-            {steps.map((step) => (
-              <Pane key={step.n} className="step">
-                <span className="step-n">{step.n}</span>
-                <h3>{step.t}</h3>
-                <p>{step.d}</p>
-              </Pane>
+        <Section id="onboarding" kicker="Onboarding" title="What happens, in order." lede="Older accounts start selling sooner. New accounts take longer. We don’t put a date on it.">
+          <ol className="timeline">
+            {onboarding.map((step) => (
+              <li key={step.n}>
+                <span className="num">{step.n}</span>
+                <div>
+                  <h3>{step.t}</h3>
+                  <p>{step.d}</p>
+                </div>
+              </li>
             ))}
-          </div>
-        </section>
+          </ol>
+        </Section>
 
-        <section className="wrap band" id="need">
-          <p className="eyebrow">What you bring</p>
-          <h2 className="display section-title">An account. A card. A quick reply.</h2>
-          <div className="points">
-            {points.map((item) => (
-              <Pane key={item.t} className="point">
-                <h3>{item.t}</h3>
-                <p>{item.d}</p>
-              </Pane>
-            ))}
-          </div>
-        </section>
-
-        <section className="wrap band" id="money">
-          <div className="money">
-            <div>
-              <p className="eyebrow">The split</p>
-              <h2 className="display section-title">Your bank. Your card. Then Zelle.</h2>
-              <p className="lede">eBay pays you. Your card pays Amazon after the sale. We invoice 60% of net profit.</p>
-              <div className="cta-row">
-                <Hot tone="wa" onClick={openWhatsApp}>
-                  Message on WhatsApp
-                </Hot>
-              </div>
-            </div>
-            <Pane className="statement" role="group" aria-label="Example monthly statement">
-              <p className="kicker">Example</p>
-              <div className="rows">
-                {statement.map((row) => (
-                  <div key={row.label} className={row.dim ? 'dim' : row.gold ? 'gold' : row.total ? 'total' : undefined}>
-                    <span>{row.label}</span>
-                    <span>{row.value}</span>
-                  </div>
+        <Section id="roles" kicker="Who does what" title="Your side, and ours.">
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col"> </th>
+                  <th scope="col">You</th>
+                  <th scope="col">Auto Hustle</th>
+                </tr>
+              </thead>
+              <tbody>
+                {roles.map((row) => (
+                  <tr key={row.item}>
+                    <th scope="row">{row.item}</th>
+                    <td data-label="You">{row.you}</td>
+                    <td data-label="Auto Hustle">{row.us}</td>
+                  </tr>
                 ))}
-              </div>
-              <p className="fine">Example only. Results vary.</p>
-            </Pane>
+              </tbody>
+            </table>
           </div>
-        </section>
+        </Section>
 
-        <section className="wrap band" id="faq">
-          <p className="eyebrow">FAQ</p>
-          <h2 className="display section-title">The short version.</h2>
+        <Section
+          id="money"
+          kicker="Profit split"
+          title="How a month is totaled."
+          lede="eBay pays your bank. Your card or PayPal pays the source order. We invoice 60%."
+        >
+          <div className="split-layout">
+            <Panel className="sheet" role="group" aria-label="Example monthly split">
+              <p className="sheet-label">Example</p>
+              <table>
+                <tbody>
+                  {split.map((row) => (
+                    <tr key={row.label}>
+                      <th scope="row">
+                        {row.label}
+                        <span>{row.note}</span>
+                      </th>
+                      <td>{row.value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="fine">Example only. Results vary. Prime is $16 in a month where it applies.</p>
+            </Panel>
+            <div className="split-aside">
+              <p className="lede">You keep the card points on top of the 40%. They are not part of the split.</p>
+              <Cta tone="gold" onClick={openWhatsApp}>
+                Message on WhatsApp
+              </Cta>
+            </div>
+          </div>
+        </Section>
+
+        <Section id="report" kicker="Monthly report" title="One spreadsheet. Every order.">
+          <ul className="cards cards-3">
+            {report.map((item) => (
+              <li key={item.t}>
+                <Panel className="card">
+                  <h3>{item.t}</h3>
+                  <p>{item.d}</p>
+                </Panel>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="safety" kicker="Account safety" title="What we never do.">
+          <div className="safety">
+            <ul className="plain">
+              {never.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <ul className="plain plain-soft">
+              {watch.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </Section>
+
+        <Section id="faq" kicker="FAQ" title="Short answers.">
           <div className="faq">
             {faq.map((item) => (
-              <details key={item.id} id={item.id} className="disclose">
+              <details key={item.id} id={item.id}>
                 <summary>
                   <span>{item.q}</span>
                   <span className="plus" aria-hidden>
@@ -230,40 +277,33 @@ export function App() {
               </details>
             ))}
           </div>
-        </section>
+        </Section>
 
-        <section className="wrap band" id="contact">
+        <Section id="contact" kicker="Contact" title="WhatsApp is the way in." lede="Tell us whether the eBay account is old or new.">
           <div className="contact">
-            <div>
-              <p className="eyebrow">Start</p>
-              <h2 className="display section-title">WhatsApp is the way in.</h2>
-              <p className="lede">Tell us if the eBay account is old or new.</p>
-            </div>
-            <div className="contact-card">
-              <Hot tone="wa" wide onClick={openWhatsApp}>
-                Message on WhatsApp
-              </Hot>
-              <p className="or">or send a note</p>
-              <form className="form" action="https://formspree.io/f/mojneebb" method="POST" id="contactForm">
-                <label>
-                  Name
-                  <input type="text" name="name" autoComplete="name" required />
-                </label>
-                <label>
-                  WhatsApp / Phone
-                  <input type="tel" name="phone" autoComplete="tel" required />
-                </label>
-                <label>
-                  Message
-                  <textarea name="message" required />
-                </label>
-                <Hot tone="go" wide>
-                  Send
-                </Hot>
-              </form>
-            </div>
+            <Cta tone="gold" wide onClick={openWhatsApp}>
+              Message on WhatsApp
+            </Cta>
+            <p className="or">or send a note</p>
+            <form action="https://formspree.io/f/mojneebb" method="POST" id="contactForm">
+              <label>
+                Name
+                <input type="text" name="name" autoComplete="name" required />
+              </label>
+              <label>
+                WhatsApp / Phone
+                <input type="tel" name="phone" autoComplete="tel" required />
+              </label>
+              <label>
+                Message
+                <textarea name="message" required />
+              </label>
+              <Cta tone="gold" wide>
+                Send
+              </Cta>
+            </form>
           </div>
-        </section>
+        </Section>
       </main>
 
       <footer className="site-footer">
@@ -278,11 +318,6 @@ export function App() {
           Abdullah Gürşen, MIT.
         </p>
       </footer>
-
-      <button type="button" className="float-hot" hidden={hideFloat} onClick={openWhatsApp} aria-label="Message on WhatsApp">
-        <span className="hot-shine" aria-hidden />
-        WhatsApp
-      </button>
     </>
   )
 }
