@@ -1,126 +1,97 @@
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 
-import {
-  GlassAccordion,
-  GlassAccordionContent,
-  GlassAccordionItem,
-  GlassAccordionTrigger,
-  GlassButton,
-  GlassInput,
-  GlassSlideToConfirm,
-} from '@/components/liquid-glass'
-import { checks, faq, nav, statement, stats, steps } from './content'
+import { GlassButton, GlassCard } from '@/components/liquid-glass'
+import { facts, faq, money, nav, needs, safety, statement, steps, who } from './content'
 import { openWhatsApp } from './whatsapp'
 
-/** The column the reference site uses: 1320px, rails on both sides. */
-const column = 'relative mx-auto w-[calc(100%-2rem)] max-w-[1320px] border-x border-rail sm:w-[calc(100%-3rem)]'
-
-const rivetAt: Record<'tl' | 'tr' | 'bl' | 'br', CSSProperties> = {
-  tl: { left: -0.5, top: -0.5, translate: '-50% -50%' },
-  tr: { right: -0.5, top: -0.5, translate: '50% -50%' },
-  bl: { left: -0.5, bottom: -0.5, translate: '-50% 50%' },
-  br: { right: -0.5, bottom: -0.5, translate: '50% 50%' },
-}
-
-function Rivets({ at = ['tl', 'tr'] }: { at?: (keyof typeof rivetAt)[] }) {
+function Cluster({ children }: { children: ReactNode }) {
   return (
-    <>
-      {at.map((k) => (
-        <i key={k} aria-hidden className="rivet" style={rivetAt[k]} />
-      ))}
-    </>
+    <div className="cluster">
+      <div className="cluster-row">{children}</div>
+    </div>
   )
 }
 
-function FrameSection({
-  children,
+function WhatsAppButton({ wide = false }: { wide?: boolean }) {
+  return (
+    <GlassButton
+      type="button"
+      material="tinted"
+      size="lg"
+      className={`bg-[#e4c06a] text-[#1c1408] ${wide ? 'w-full' : ''}`}
+      onClick={openWhatsApp}
+    >
+      Message on WhatsApp
+    </GlassButton>
+  )
+}
+
+function SecondaryLink({ href, children }: { href: string; children: string }) {
+  return (
+    <GlassButton asChild material="tinted" size="lg" className="bg-[#241c12] text-[#f3ead8]">
+      <a href={href}>{children}</a>
+    </GlassButton>
+  )
+}
+
+function Frame({
   id,
+  children,
   className = '',
-  inner = '',
 }: {
-  children: ReactNode
   id?: string
+  children: ReactNode
   className?: string
-  inner?: string
 }) {
   return (
-    <section id={id} className={`border-t border-rail ${className}`}>
-      <div className={`${column} ${inner}`}>
-        <Rivets />
-        {children}
+    <section id={id} className={`frame ${className}`}>
+      <div className="column">
+        <span className="rivet" style={{ left: -0.5, top: -0.5, translate: '-50% -50%' }} />
+        <span className="rivet" style={{ right: -0.5, top: -0.5, translate: '50% -50%' }} />
+        <div className="column-pad">{children}</div>
       </div>
     </section>
   )
 }
 
-const at = (d: number, rise?: string) => ({ '--d': `${d}s`, ...(rise ? { '--rise': rise } : {}) }) as CSSProperties
-
-const h2 = 'font-display text-[32px] leading-[1.06] tracking-[-0.01em] text-balance text-foreground sm:text-[48px]'
-
-const dock = [...nav, { href: '#contact', label: 'Start Earning' }]
-
-function Dock() {
-  const [hl, setHl] = useState<{ x: number; w: number; instant: boolean } | null>(null)
-  const shown = useRef(false)
-  const move = (event: PointerEvent<HTMLAnchorElement>) => {
-    if (event.pointerType !== 'mouse') return
-    const el = event.currentTarget
-    setHl({ x: el.offsetLeft, w: el.offsetWidth, instant: !shown.current })
-    shown.current = true
-  }
+function Callout({ title, body }: { title: string; body: string }) {
   return (
-    <nav aria-label="Page" className="rounded-full border border-border bg-surface/70 p-1 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
-      <ul
-        className="relative flex"
-        onPointerLeave={() => {
-          setHl(null)
-          shown.current = false
-        }}
-      >
-        <li
-          aria-hidden
-          className={`pointer-events-none absolute inset-y-0 left-0 rounded-full bg-muted shadow-[inset_0_0_0_1px_var(--border)] ${
-            hl?.instant ? 'transition-opacity duration-150' : 'transition-[translate,width,opacity] duration-200'
-          }`}
-          style={{ translate: `${hl?.x ?? 0}px 0`, width: hl?.w ?? 0, opacity: hl ? 1 : 0 }}
-        />
-        {dock.map((item) => (
-          <li key={item.href}>
-            <a
-              href={item.href}
-              onPointerEnter={move}
-              className="press relative z-10 flex h-8 items-center rounded-full px-3.5 text-ui whitespace-nowrap text-muted-foreground hover:text-foreground"
-            >
-              {item.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <Frame>
+      <div className="callout">
+        <div>
+          <h2 className="display section-title">{title}</h2>
+          <p className="prose">{body}</p>
+        </div>
+        <Cluster>
+          <WhatsAppButton />
+          <SecondaryLink href="#contact">Send a message</SecondaryLink>
+        </Cluster>
+      </div>
+    </Frame>
   )
 }
 
 export function App() {
-  const [scrolled, setScrolled] = useState(false)
-  const [menu, setMenu] = useState(false)
-
-  useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 8)
-    on()
-    window.addEventListener('scroll', on, { passive: true })
-    return () => window.removeEventListener('scroll', on)
-  }, [])
+  const [hideFloat, setHideFloat] = useState(false)
 
   useEffect(() => {
     const id = window.setTimeout(() => {
-      document.documentElement.setAttribute('data-entered', '')
+      document.documentElement.dataset.entered = ''
       try {
         sessionStorage.setItem('ah-entered', '1')
       } catch {
-        /* storage can be blocked */
+        /* private mode */
       }
-    }, 2800)
+    }, 1400)
     return () => window.clearTimeout(id)
+  }, [])
+
+  useEffect(() => {
+    const el = document.getElementById('contact')
+    if (!el) return
+    const io = new IntersectionObserver(([entry]) => setHideFloat(entry.isIntersecting), { threshold: 0.25 })
+    io.observe(el)
+    return () => io.disconnect()
   }, [])
 
   return (
@@ -128,252 +99,273 @@ export function App() {
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <header className="sticky top-0 z-40 w-full border-b border-rail">
-        <div
-          aria-hidden
-          className={`absolute inset-0 -z-10 transition-[background-color] duration-200 ${
-            scrolled || menu ? 'bg-background/80 backdrop-blur-xl backdrop-saturate-150' : 'bg-transparent'
-          }`}
-        />
-        <div className={`${column} flex h-16 items-center gap-6 px-4 sm:px-6`}>
-          <Rivets at={['bl', 'br']} />
-          <a href="#top" className="flex shrink-0 items-center gap-2.5 text-foreground" aria-label="Auto Hustle">
-            <img src="./logo-nav.png" alt="" width={36} height={36} className="h-9 w-9 object-contain" />
-            <span className="text-[13px] font-medium tracking-[0.14em]">AUTO HUSTLE</span>
+      <header className="site-header">
+        <div className="header-inner">
+          <a className="brand" href="#top">
+            <img src="./logo-nav.png" alt="" width={44} height={44} />
+            <span className="brand-name">Auto Hustle</span>
           </a>
-          <div className="absolute left-1/2 hidden w-max -translate-x-1/2 md:block">
-            <Dock />
-          </div>
-          <div className="ml-auto flex items-center gap-1">
-            <a
-              href="#contact"
-              className="press hidden h-8 items-center rounded-full px-3 text-ui text-muted-foreground hover:text-foreground md:hidden"
-            >
-              Start Earning
-            </a>
-            <button
-              type="button"
-              className="press inline-flex size-9 items-center justify-center rounded-full text-foreground md:hidden"
-              aria-expanded={menu}
-              aria-label="Page"
-              onClick={() => setMenu((open) => !open)}
-            >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
-                {menu ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-              </svg>
-            </button>
-          </div>
+          <nav className="nav-desktop" aria-label="Page">
+            {nav.map((item) => (
+              <a key={item.href} href={item.href}>
+                {item.label}
+              </a>
+            ))}
+          </nav>
+          <a className="header-cta" href="#contact">
+            Start
+          </a>
         </div>
-        {menu ? (
-          <div className="border-t border-rail md:hidden">
-            <nav aria-label="Page" className={`${column} flex flex-col px-2 py-2`}>
-              {dock.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="flex h-11 items-center rounded-lg px-3 text-body text-foreground hover:bg-muted"
-                  onClick={() => setMenu(false)}
-                >
-                  {item.label}
-                </a>
-              ))}
-            </nav>
-          </div>
-        ) : null}
+        <nav className="nav-scroll" aria-label="Page">
+          {nav.map((item) => (
+            <a key={item.href} href={item.href}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
       </header>
 
-      <main id="main" className="-mt-16">
-        <section className="relative overflow-hidden" id="top">
-          <div className={`${column} bg-background`}>
-            <div className="relative flex min-h-[max(560px,100svh)] flex-col items-center justify-center px-4 pt-28 pb-20 text-center sm:px-5 sm:pt-32 sm:pb-24">
-              <h1 className="font-display text-[40px] leading-[1.02] tracking-[-0.015em] text-balance text-foreground sm:text-[clamp(52px,6.4vw,92px)]">
-                <span className="enter -m-6 block p-6" style={at(0.4)}>
-                  WE MANAGE YOUR EBAY.
-                  <br />
-                  YOU KEEP THE PROFIT.
-                </span>
-              </h1>
-              <p
-                className="enter mt-6 max-w-[40ch] text-lead leading-relaxed text-balance text-muted-foreground sm:text-[19px]"
-                style={at(0.6, '12px')}
-              >
-                Use your eBay account to earn passive income with zero work on your part and no risk. We do all the work
-                and split the profit 60/40.
-              </p>
-              <div className="enter mt-12 flex w-full flex-col items-center" style={at(0.75, '12px')}>
-                <div className="-mx-6 -mt-12 mb-1 box-content w-full max-w-sm rounded-[80px] px-6 pt-12 pb-4 sm:-mx-20 sm:px-20">
-                  <GlassSlideToConfirm
-                    size="xl"
-                    fill={false}
-                    resetAfter={1400}
-                    pendingLabel="Get Started"
-                    successLabel="Get Started"
-                    onConfirm={() => {
-                      document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })
-                    }}
-                  >
-                    Get Started
-                  </GlassSlideToConfirm>
+      <main id="main">
+        <section className="hero" id="top">
+          <span className="hero-light a" aria-hidden />
+          <span className="hero-light b" aria-hidden />
+          <span className="hero-light c" aria-hidden />
+          <div className="column">
+            <div className="column-pad hero-grid">
+              <div>
+                <p className="eyebrow enter" style={{ ['--d' as string]: '0.05s' }}>
+                  Done-for-you eBay dropshipping
+                </p>
+                <h1 className="display hero-title enter" style={{ ['--d' as string]: '0.12s' }}>
+                  Your eBay store, run for you.
+                </h1>
+                <p className="lead enter" style={{ ['--d' as string]: '0.2s' }}>
+                  We list Amazon products on your eBay account. When a customer pays, we buy the item and handle
+                  shipping and customer service.
+                </p>
+                <p className="lead enter" style={{ ['--d' as string]: '0.26s' }}>
+                  $0 upfront. Each month we invoice 60% of net profit. You pay by Zelle and keep 40%.
+                </p>
+                <div className="enter" style={{ ['--d' as string]: '0.34s' }}>
+                  <Cluster>
+                    <WhatsAppButton />
+                    <SecondaryLink href="#how">How it works</SecondaryLink>
+                  </Cluster>
                 </div>
-                <a href="#how-it-works" className="relative z-10 text-body text-muted-foreground transition-colors duration-150 hover:text-foreground">
-                  How It Works
-                </a>
+              </div>
+              <div className="logo-wrap enter" style={{ ['--d' as string]: '0.18s' }}>
+                <span className="logo-glow" aria-hidden />
+                <img
+                  src="./logo-mark.png"
+                  alt="Auto Hustle. A crowned man in sunglasses on a throne of Amazon boxes, with eBay and Amazon crowns and the words Auto Hustle."
+                />
+              </div>
+              <div className="facts" style={{ gridColumn: '1 / -1' }}>
+                {facts.map((fact) => (
+                  <div key={fact.k}>
+                    <strong>{fact.k}</strong>
+                    <span>{fact.v}</span>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
         </section>
 
-        <FrameSection>
-          <ul className="grid grid-cols-1 gap-px bg-rail sm:grid-cols-3">
-            {stats.map((item) => (
-              <li key={item.v} className="flex min-w-0 flex-col items-center gap-3 bg-background px-4 py-14 text-center sm:py-20">
-                <span className="text-[56px] leading-none font-semibold tracking-[-0.05em] text-foreground tabular-nums sm:text-[72px]">
-                  {item.k}
-                </span>
-                <span className="text-body-sm text-muted-foreground">{item.v}</span>
-              </li>
-            ))}
-          </ul>
-        </FrameSection>
-
-        <FrameSection id="how-it-works" className="scroll-mt-16" inner="px-6 py-28 sm:px-10 md:py-40">
-          <h2 className={`${h2} mx-auto max-w-[20ch] text-center`}>How It Works</h2>
-          <p className="mx-auto mt-4 max-w-[42ch] text-center text-lead text-pretty text-muted-foreground">
-            Simple 3-step process to monetize your commerce accounts.
-          </p>
-          <div className="mt-16 grid gap-14 md:mt-24 md:grid-cols-3 md:gap-8">
-            {steps.map((step) => (
-              <div key={step.n} className="flex flex-col items-center text-center">
-                <p className="text-[64px] leading-none font-semibold tracking-[-0.05em] text-foreground tabular-nums sm:text-[80px]">
-                  {step.n}
-                </p>
-                <p className="mt-4 text-lead font-medium tracking-[-0.01em] text-foreground">{step.t}</p>
-                <p className="mt-3 max-w-[32ch] text-body leading-relaxed text-pretty text-muted-foreground">{step.d}</p>
-                {step.note ? (
-                  <p className="mt-3 max-w-[32ch] text-body leading-relaxed text-pretty text-muted-foreground">{step.note}</p>
-                ) : null}
-              </div>
+        <Frame id="who">
+          <p className="eyebrow">Who this is for</p>
+          <h2 className="display section-title">An account that’s sitting there.</h2>
+          <p className="prose">An idle eBay account is the usual start. Older accounts are much better.</p>
+          <div className="card-grid">
+            {who.map((item) => (
+              <article key={item.t} className="panel">
+                <h3>{item.t}</h3>
+                <p>{item.d}</p>
+              </article>
             ))}
           </div>
-        </FrameSection>
+        </Frame>
 
-        <FrameSection id="earnings" className="scroll-mt-16" inner="p-2 sm:p-3">
-          <div className="rounded-[28px] bg-[linear-gradient(to_bottom,var(--background),var(--muted)_420px)] px-6 pt-24 pb-14 sm:px-12 md:pt-32 md:pb-16">
-            <div className="mx-auto flex max-w-[34rem] flex-col items-center gap-4 text-center">
-              <h2 className={h2}>Real Numbers.</h2>
-              <p className="max-w-[46ch] text-lead text-pretty text-muted-foreground">
-                This is arbitrage. We buy low on Amazon and sell high on eBay.
-              </p>
-            </div>
-            <div className="mx-auto mt-14 grid max-w-[1040px] gap-5 md:grid-cols-[5fr_6fr] md:items-start">
-              <ul className="flex flex-col justify-center gap-4 px-1 text-body leading-relaxed text-muted-foreground">
-                {checks.map((item) => (
-                  <li key={item}>{item}</li>
+        <Frame id="need">
+          <p className="eyebrow">What you need</p>
+          <h2 className="display section-title">Four things. That’s the list.</h2>
+          <div className="need-list">
+            {needs.map((item) => (
+              <article key={item.n} className="need">
+                <div className="need-n">{item.n}</div>
+                <div>
+                  <h3>{item.t}</h3>
+                  <p>{item.d}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </Frame>
+
+        <Frame id="how">
+          <p className="eyebrow">How it works</p>
+          <h2 className="display section-title">Three steps. You do the first one.</h2>
+          <div className="steps">
+            {steps.map((step) => (
+              <article key={step.n} className="step">
+                <div className="step-n">{step.n}</div>
+                <h3>{step.t}</h3>
+                <p>{step.d}</p>
+              </article>
+            ))}
+          </div>
+        </Frame>
+
+        <Callout
+          title="If the account is just sitting there, send it over."
+          body="Tell us whether the eBay account is old or new, and whether you already have Amazon."
+        />
+
+        <Frame id="money">
+          <div className="split">
+            <div>
+              <p className="eyebrow">How the money flows</p>
+              <h2 className="display section-title">Your bank. Your card. Then Zelle.</h2>
+              <ul className="money-list">
+                {money.map((item) => (
+                  <li key={item.t}>
+                    <strong>{item.t}</strong> {item.d}
+                  </li>
                 ))}
               </ul>
-              <div className="min-w-0 overflow-hidden rounded-xl border border-border bg-code">
-                <div className="flex h-10 items-center justify-between gap-3 border-b border-border px-4">
-                  <span className="font-mono text-caption text-muted-foreground">TYPICAL MONTHLY STATEMENT</span>
-                  <span className="font-mono text-caption text-kind-new">ACTIVE</span>
-                </div>
-                <dl className="px-4 py-2">
+            </div>
+            <div className="scene">
+              <div className="wallpaper" aria-hidden>
+                <span className="d1" />
+                <span className="d2" />
+                <span className="d3" />
+              </div>
+              <GlassCard className="statement" role="group" aria-label="Example monthly statement">
+                <p className="statement-kicker">Example</p>
+                <div className="statement-rows">
                   {statement.map((row) => (
                     <div
                       key={row.label}
-                      className={`flex items-baseline justify-between gap-4 py-2 text-ui ${
-                        row.total ? 'mt-1 border-t border-border pt-3 font-medium text-foreground' : ''
-                      } ${row.strong ? 'font-medium text-foreground' : ''}`}
+                      className={row.dim ? 'dim' : row.gold ? 'gold' : row.total ? 'total' : undefined}
                     >
-                      <dt className={row.strong || row.total ? '' : 'text-muted-foreground'}>{row.label}</dt>
-                      <dd className="m-0 font-mono tabular-nums">{row.value}</dd>
+                      <span>{row.label}</span>
+                      <span>{row.value}</span>
                     </div>
                   ))}
-                </dl>
-                <p className="px-4 pb-4 text-center text-caption text-faint">Estimates based on active performance. Results may vary.</p>
-              </div>
+                </div>
+              </GlassCard>
+              <p className="example-note">Example only. Results vary. Your orders will not match these figures.</p>
             </div>
           </div>
-        </FrameSection>
+        </Frame>
 
-        <FrameSection id="faq" className="scroll-mt-16" inner="px-6 py-28 sm:px-10 md:py-36">
-          <h2 className={`${h2} text-center`}>FAQ</h2>
-          <div className="mx-auto mt-12 max-w-3xl">
-            <GlassAccordion variant="tiles">
-              {faq.map((item) => (
-                <GlassAccordionItem key={item.q} value={item.q}>
-                  <GlassAccordionTrigger>{item.q}</GlassAccordionTrigger>
-                  <GlassAccordionContent>
-                    <p>{item.a}</p>
-                  </GlassAccordionContent>
-                </GlassAccordionItem>
-              ))}
-            </GlassAccordion>
+        <Frame id="aged">
+          <p className="eyebrow">Why aged accounts matter</p>
+          <h2 className="display section-title">Older accounts are much better.</h2>
+          <p className="prose">
+            eBay already trusts an older account, so it tends to start selling sooner. A new account can still be used.
+            It takes much longer.
+          </p>
+          <p className="prose">
+            One account only gets so much room to list. That’s why we use yours, and why we also run this on our own
+            accounts.
+          </p>
+        </Frame>
+
+        <Frame id="safety">
+          <p className="eyebrow">Account safety</p>
+          <h2 className="display section-title">How the store is run, not a guarantee.</h2>
+          <p className="prose">
+            Careful volume, answered buyers, and someone watching account health. On Amazon we only buy. We don’t sell
+            on it, and we don’t promise eBay won’t limit an account.
+          </p>
+          <div className="safety-grid">
+            {safety.map((item) => (
+              <article key={item.t} className="panel safety">
+                <h3>{item.t}</h3>
+                <p>{item.d}</p>
+              </article>
+            ))}
           </div>
-        </FrameSection>
+        </Frame>
 
-        <FrameSection id="contact" className="scroll-mt-16" inner="p-2 sm:p-3">
-          <div className="rounded-[28px] bg-[linear-gradient(to_bottom,var(--background),var(--muted)_420px)] px-6 pt-24 pb-14 sm:px-12 md:pt-32 md:pb-16">
-            <div className="mx-auto flex max-w-[34rem] flex-col items-center gap-4 text-center">
-              <h2 className={h2}>Start Hustling</h2>
-              <p className="max-w-[46ch] text-lead text-pretty text-muted-foreground">Fill out the form or WhatsApp us. We reply fast.</p>
+        <Frame id="faq">
+          <p className="eyebrow">FAQ</p>
+          <h2 className="display section-title">Short answers.</h2>
+          <div className="faq-list">
+            {faq.map((item) => (
+              <details key={item.id} id={item.id} className="disclose">
+                <summary>
+                  <span>{item.q}</span>
+                  <span className="plus" aria-hidden>
+                    +
+                  </span>
+                </summary>
+                <div className="faq-body">
+                  <div>
+                    {item.a.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                  </div>
+                </div>
+              </details>
+            ))}
+          </div>
+        </Frame>
+
+        <Frame id="contact">
+          <div className="contact-grid">
+            <div>
+              <p className="eyebrow">Contact</p>
+              <h2 className="display section-title">WhatsApp is the way in.</h2>
+              <p className="prose">Tell us what accounts you have. The form works too. We reply to both.</p>
             </div>
-            <form action="https://formspree.io/f/mojneebb" method="POST" id="contactForm" className="mx-auto mt-12 flex w-full max-w-md flex-col items-stretch gap-5">
-              <GlassButton type="button" size="lg" material="tinted" className="w-full bg-neutral-900 text-white" onClick={openWhatsApp}>
-                Message on WhatsApp
-              </GlassButton>
-              <p className="text-center text-caption tracking-[0.12em] text-faint uppercase">Or, have us reach out</p>
-              <label className="flex flex-col gap-2 text-caption font-medium tracking-[0.04em] text-muted-foreground">
-                Name
-                <GlassInput name="name" required autoComplete="name" clearLabel="Clear name" className="w-full" />
-              </label>
-              <label className="flex flex-col gap-2 text-caption font-medium tracking-[0.04em] text-muted-foreground">
-                WhatsApp / Phone
-                <GlassInput name="phone" type="tel" required autoComplete="tel" clearLabel="Clear phone" className="w-full" />
-              </label>
-              <label className="flex flex-col gap-2 text-caption font-medium tracking-[0.04em] text-muted-foreground">
-                Message
-                <textarea
-                  name="message"
-                  required
-                  className="min-h-32 w-full resize-y rounded-[20px] border border-black/10 bg-white/70 px-4 py-3 text-base text-neutral-900 shadow-sm backdrop-blur-md outline-none"
-                />
-              </label>
-              <GlassButton type="submit" size="lg" material="tinted" className="w-full bg-neutral-900 text-white">
-                Send
-              </GlassButton>
-            </form>
+            <div className="panel">
+              <WhatsAppButton wide />
+              <div className="or">or have us reach out</div>
+              <form className="form" action="https://formspree.io/f/mojneebb" method="POST" id="contactForm">
+                <label>
+                  Name
+                  <input type="text" name="name" autoComplete="name" required />
+                </label>
+                <label>
+                  WhatsApp / Phone
+                  <input type="tel" name="phone" autoComplete="tel" required />
+                </label>
+                <label>
+                  Message
+                  <textarea name="message" required />
+                </label>
+                <GlassButton type="submit" material="tinted" size="lg" className="w-full bg-[#e4c06a] text-[#1c1408]">
+                  Send
+                </GlassButton>
+              </form>
+            </div>
           </div>
-        </FrameSection>
+        </Frame>
       </main>
 
-      <footer className="w-full border-t border-rail">
-        <div className={`${column} flex flex-col items-start gap-4 px-6 pt-14 pb-10 sm:px-10`}>
-          <Rivets />
-          <img src="./logo-nav.png" alt="" width={40} height={40} className="h-10 w-10 object-contain" />
-          <p className="max-w-[36ch] text-ui leading-relaxed text-muted-foreground">
-            Use your eBay account to earn passive income with zero work on your part and no risk. We do all the work and
-            split the profit 60/40.
-          </p>
-        </div>
-        <div className="border-t border-rail">
-          <div className={`${column} flex flex-wrap items-center justify-between gap-3 px-6 py-5 text-caption text-faint sm:px-10`}>
-            <Rivets />
-            <p>
-              &copy; 2026 Auto Hustle
-              <br />
-              Not affiliated with eBay Inc. or Amazon.com Inc.
-              <br />
-              Developed by: SevDev
-              <br />
-              Glass components from{' '}
-              <a href="https://github.com/bilalgursen/liquid-glass" className="text-muted-foreground hover:text-foreground">
-                Liquid Glass UI
-              </a>{' '}
-              by Bilal Abdullah Gürşen, MIT.
-            </p>
-          </div>
-        </div>
+      <footer className="site-footer">
+        <p>
+          © 2026 Auto Hustle
+          <br />
+          Not affiliated with eBay Inc. or Amazon.com Inc.
+          <br />
+          Developed by: SevDev
+          <br />
+          Glass components from{' '}
+          <a href="https://github.com/bilalgursen/liquid-glass">Liquid Glass UI</a> by Bilal Abdullah Gürşen, MIT.
+        </p>
       </footer>
+
+      <button type="button" className="float-wa" hidden={hideFloat} onClick={openWhatsApp} aria-label="Message on WhatsApp">
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M4 4.5A2.5 2.5 0 0 1 6.5 2h11A2.5 2.5 0 0 1 20 4.5v9A2.5 2.5 0 0 1 17.5 16H9l-4.2 3.2c-.7.5-1.8 0-1.8-.9V4.5z"
+          />
+        </svg>
+      </button>
     </>
   )
 }
